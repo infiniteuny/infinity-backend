@@ -64,7 +64,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"achievement_leaderboard_years":["1998","2002"],"meta":{"per_page":10,"prev_cursor":null,"next_cursor":null}}}'
+        content: '{"status":"success","data":{"achievement_leaderboard_years":[1971,1988],"meta":{"per_page":10,"prev_cursor":null,"next_cursor":null}}}'
         headers: []
         description: ''
     responseFields: []
@@ -102,8 +102,20 @@ endpoints:
         exampleWasSpecified: false
         nullable: false
         deprecated: false
+      achievement:
+        custom: []
+        name: achievement
+        description: 'The year of the leaderboard.'
+        required: true
+        example: 2026
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
     cleanUrlParameters:
       id: architecto
+      achievement: 2026
     queryParameters:
       fields:
         custom: []
@@ -130,7 +142,7 @@ endpoints:
       'filters[user_id]':
         custom: []
         name: 'filters[user_id]'
-        description: 'Filter by partial `user_id`.'
+        description: 'Filter by exact `user_id`.'
         required: false
         example: null
         type: string
@@ -174,7 +186,7 @@ endpoints:
       sorts:
         custom: []
         name: sorts
-        description: 'Comma-separated list of fields to sort by. Prefix with `-` for descending order. Allowed values: `id`, `user_id`, `total_points`, `created_at`, `updated_at`. Default: `-total_points`.'
+        description: 'Comma-separated list of fields to sort by. Prefix with `-` for descending order. Allowed values: `id`, `user_id`, `total_points`, `created_at`, `updated_at`. Default: `-total_points,id`.'
         required: false
         example: null
         type: string
@@ -213,7 +225,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"achievement_leaderboards":[{"id":"a4855dc5-0acb-33c3-b921-f4291f719ca0","user_id":"c90237e9-ced5-3af6-88ea-84aeaa148878","year":"1996","total_points":1225605784,"created_at":"2018-02-05T17:31:50+00:00","updated_at":"2019-04-10T00:41:00+00:00"},{"id":"add3503c-ebff-3875-93af-b8c6a695762b","user_id":"c3b6b42e-3a0f-3935-b28d-cb767f8a2a0a","year":"1997","total_points":1296531115,"created_at":"2024-01-23T04:33:47+00:00","updated_at":"1991-08-13T18:05:48+00:00"}],"meta":{"per_page":10,"prev_cursor":null,"next_cursor":null}}}'
+        content: '{"status":"success","data":{"achievement_leaderboards":[{"id":"a4855dc5-0acb-33c3-b921-f4291f719ca0","user_id":"21c4122b-d554-3723-966c-6d723ea5293f","year":2024,"total_points":7516,"created_at":"1996-05-25T22:30:23+00:00","updated_at":"2019-12-24T01:51:31+00:00"},{"id":"1f5f3396-ae02-35de-8a96-3a1f05669df3","user_id":"54df41cd-f321-3c8c-bee8-8f345f900166","year":1999,"total_points":57596,"created_at":"2023-10-24T10:23:38+00:00","updated_at":"1973-04-07T15:02:28+00:00"}],"meta":{"per_page":10,"prev_cursor":null,"next_cursor":null}}}'
         headers: []
         description: ''
     responseFields: []

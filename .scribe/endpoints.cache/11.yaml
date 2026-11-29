@@ -38,7 +38,7 @@ endpoints:
       includes:
         custom: []
         name: includes
-        description: 'Comma-separated list of relationships to include. Allowed values: `major`, `major.degree`, `major.faculty`, `personas`, `groups`, `permissions`.'
+        description: 'Comma-separated list of relationships to include. Allowed values: `major`, `major.degree`, `major.faculty`, `personas`, `groups`, `permissions`. (`groups` and `permissions` require authentication).'
         required: false
         example: null
         type: string
@@ -49,7 +49,7 @@ endpoints:
       'filters[sso_id]':
         custom: []
         name: 'filters[sso_id]'
-        description: 'Filter by exact `sso_id`.'
+        description: 'Filter by exact `sso_id`. Requires authentication.'
         required: false
         example: null
         type: string
@@ -82,7 +82,7 @@ endpoints:
       'filters[email_address]':
         custom: []
         name: 'filters[email_address]'
-        description: 'Filter by partial `email_address`.'
+        description: 'Filter by `email_address` (single-value case-insensitive exact match when unauthenticated; partial match when authenticated).'
         required: false
         example: null
         type: string
@@ -93,7 +93,7 @@ endpoints:
       'filters[phone_number]':
         custom: []
         name: 'filters[phone_number]'
-        description: 'Filter by partial `phone_number`.'
+        description: 'Filter by partial `phone_number`. Requires authentication.'
         required: false
         example: null
         type: string
@@ -104,7 +104,7 @@ endpoints:
       'filters[student_id]':
         custom: []
         name: 'filters[student_id]'
-        description: 'Filter by partial `student_id`.'
+        description: 'Filter by `student_id` (single-value case-insensitive exact match when unauthenticated; partial match when authenticated).'
         required: false
         example: null
         type: string
@@ -192,7 +192,7 @@ endpoints:
       sorts:
         custom: []
         name: sorts
-        description: 'Comma-separated list of fields to sort by. Prefix with `-` for descending order. Allowed values: `id`, `name`, `username`, `email_address`, `phone_number`, `student_id`, `major_id`, `start_date`, `end_date`, `is_member`, `is_extraordinary`, `created_at`, `updated_at`. Default: `-id`.'
+        description: 'Comma-separated list of fields to sort by. Prefix with `-` for descending order. Allowed values: `id`, `name`, `username`, `email_address`, `phone_number`, `student_id`, `major_id`, `start_date`, `end_date`, `is_member`, `is_extraordinary`, `created_at`, `updated_at`. Default: `-id`. (`email_address`, `phone_number`, and `student_id` require authentication).'
         required: false
         example: null
         type: string
@@ -231,7 +231,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"users":[{"id":"d34becdc-c0c1-3b29-91d0-b8358c864cf4","name":"Henri Mitchell","username":"tleuschke","email_address":"vraynor@labadie.com","phone_number":"417-663-0574","student_id":"24385650588","major_id":"45e62725-5da9-35c7-82db-977f64d08292","links":{"github":"cartwright.noah","linkedin":"kirsten.ward","website":"https:\/\/beier.com\/delectus-fugit-qui-repudiandae-laboriosam.html"},"start_date":"1976-06-12","end_date":"2004-12-19","is_member":false,"is_extraordinary":false,"created_at":"1985-09-13T05:06:47+00:00","updated_at":"2024-01-13T01:48:03+00:00","is_active":false},{"id":"079d22ad-aa1d-3464-af6a-6f1ca215693f","name":"Josephine Dare","username":"zachery.fadel","email_address":"garett.runolfsson@yahoo.com","phone_number":"(920) 661-0057","student_id":"72400663863","major_id":"45d1e1f4-e38d-3971-92c7-6d933b3b67fa","links":{"github":"emilie87","linkedin":"hammes.simeon","website":"http:\/\/collins.net\/ut-aut-deserunt-et-error-neque-recusandae-et.html"},"start_date":"2014-11-14","end_date":"1977-04-22","is_member":true,"is_extraordinary":false,"created_at":"1971-08-02T05:36:21+00:00","updated_at":"2001-03-13T12:24:20+00:00","is_active":false}],"meta":{"per_page":10,"prev_cursor":null,"next_cursor":null}}}'
+        content: '{"status":"success","data":{"users":[{"id":"c24734f0-7259-39dd-9803-1fceeaa607cb","name":"Ms. Mona Gleichner I","username":"felton.fisher","email_address":"kyla01@champlin.com","phone_number":"+19202628348","student_id":"18216397948","major_id":"7f0e3577-dcd5-3ce0-a34f-44ec306f0db3","links":{"github":"conroy.jewell","linkedin":"jovanny04","website":"http:\/\/www.haag.org\/quisquam-molestiae-corrupti-molestiae-repudiandae-ratione"},"start_date":"1991-11-26","end_date":"1992-03-11","is_member":false,"is_extraordinary":false,"created_at":"2014-05-17T04:20:14+00:00","updated_at":"1977-05-06T02:28:14+00:00","is_active":false},{"id":"1b88b128-34ff-3ead-bca1-ae0d85dfe113","name":"Timothy Dooley V","username":"kirsten07","email_address":"jacky.swift@hotmail.com","phone_number":"1-540-954-0971","student_id":"62075759740","major_id":"a9f869dc-0200-3ec9-b61c-3193b829cb54","links":{"github":"greenholt.mozell","linkedin":"stiedemann.kendrick","website":"http:\/\/www.bradtke.com\/fugit-neque-suscipit-eum-excepturi-dolores-rem.html"},"start_date":"1985-04-17","end_date":"1986-01-05","is_member":true,"is_extraordinary":true,"created_at":"1981-04-02T09:36:30+00:00","updated_at":"2002-04-14T23:02:44+00:00","is_active":false}],"meta":{"per_page":10,"prev_cursor":null,"next_cursor":null}}}'
         headers: []
         description: ''
     responseFields: []
@@ -286,7 +286,7 @@ endpoints:
       includes:
         custom: []
         name: includes
-        description: 'Comma-separated list of relationships to include. Allowed values: `major`, `major.degree`, `major.faculty`, `personas`, `groups`, `permissions`.'
+        description: 'Comma-separated list of relationships to include. Allowed values: `major`, `major.degree`, `major.faculty`, `personas`, `groups`, `permissions`. (`groups` and `permissions` require authentication).'
         required: false
         example: null
         type: string
@@ -302,7 +302,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"user":{"id":"a4855dc5-0acb-33c3-b921-f4291f719ca0","name":"Aleen O''kon","username":"jdach","email_address":"cecil42@gmail.com","phone_number":"1-463-692-1881","student_id":"21149155711","major_id":"c68e0767-6220-31fb-a489-61093ff79529","links":{"github":"ferne52","linkedin":"isidro.mclaughlin","website":"http:\/\/tromp.com\/non-facere-tempora-ex-voluptatem-laboriosam-praesentium"},"start_date":"2001-10-08","end_date":"1974-09-25","is_member":false,"is_extraordinary":true,"created_at":"2020-06-18T05:00:55+00:00","updated_at":"2020-09-20T06:12:46+00:00","is_active":false}}}'
+        content: '{"status":"success","data":{"user":{"id":"a4855dc5-0acb-33c3-b921-f4291f719ca0","name":"Rowan Gulgowski","username":"justina.gaylord","email_address":"cecil42@gmail.com","phone_number":"1-463-692-1881","student_id":"21149155711","major_id":"5f936efd-e185-3891-a84d-e9ea08ed9d45","links":{"github":"alayna44","linkedin":"pfritsch","website":"http:\/\/koch.biz\/aut-dolores-enim-non-facere-tempora-ex-voluptatem.html"},"start_date":"2023-08-06","end_date":"2024-06-12","is_member":true,"is_extraordinary":true,"created_at":"2024-01-23T01:08:03+00:00","updated_at":"1986-05-02T03:56:38+00:00","is_active":false}}}'
         headers: []
         description: ''
     responseFields: []
@@ -352,7 +352,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"user":{"id":"bfc53181-d647-36b2-9080-f9c2b76006f4","name":"Rogers Leuschke Phd","username":"imclaughlin","email_address":"okeefe.isidro@yahoo.com","phone_number":"1-915-230-6227","student_id":"87072336780","major_id":"f2726f3d-9044-3663-bede-2a0f37053879","links":{"github":"verlie08","linkedin":"cynthia.fahey","website":"https:\/\/www.balistreri.org\/dignissimos-neque-blanditiis-odio"},"start_date":"1973-04-17","end_date":"2001-02-10","is_member":true,"is_extraordinary":false,"created_at":"1978-02-21T03:10:37+00:00","updated_at":"1995-01-30T23:03:05+00:00","is_active":false}}}'
+        content: '{"status":"success","data":{"user":{"id":"435e26a9-f38d-38f3-bd66-7e1dc27a5e99","name":"Sabrina Ortiz","username":"rhiannon53","email_address":"dillon.kling@collins.info","phone_number":"1-910-353-8697","student_id":"21371545146","major_id":"b92fee6a-db81-3768-866f-a9a211cd1aee","links":{"github":"elyssa84","linkedin":"marcus.reichel","website":"http:\/\/www.ruecker.biz\/voluptatem-assumenda-modi-modi"},"start_date":"2011-12-10","end_date":"2012-03-10","is_member":false,"is_extraordinary":true,"created_at":"2019-10-16T23:31:44+00:00","updated_at":"1987-01-09T19:02:20+00:00","is_active":false}}}'
         headers: []
         description: ''
     responseFields: []
@@ -390,9 +390,9 @@ endpoints:
       name:
         custom: []
         name: name
-        description: 'The full name of the user.'
+        description: 'The full name of the user. Must not be greater than 255 characters.'
         required: true
-        example: architecto
+        example: b
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -401,9 +401,9 @@ endpoints:
       username:
         custom: []
         name: username
-        description: 'The unique username of the user.'
+        description: 'The unique username of the user. Must not be greater than 150 characters.'
         required: true
-        example: architecto
+        example: 'n'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -412,9 +412,9 @@ endpoints:
       email_address:
         custom: []
         name: email_address
-        description: 'The unique email address of the user. Must be a valid email address.'
+        description: 'The unique email address of the user. Must be a valid email address. Must not be greater than 255 characters.'
         required: true
-        example: zbailey@example.net
+        example: ashly64@example.com
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -423,9 +423,9 @@ endpoints:
       phone_number:
         custom: []
         name: phone_number
-        description: 'The unique phone number of the user.'
+        description: 'The unique phone number of the user. Must not be greater than 255 characters.'
         required: true
-        example: architecto
+        example: v
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -434,9 +434,9 @@ endpoints:
       student_id:
         custom: []
         name: student_id
-        description: 'The unique student ID number of the user.'
+        description: 'The unique student ID number of the user. Must not be greater than 255 characters.'
         required: true
-        example: architecto
+        example: d
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -447,7 +447,7 @@ endpoints:
         name: major_id
         description: 'The ID of the major the user belongs to. Must be a valid UUID. Must match an existing stored value.'
         required: true
-        example: a4855dc5-0acb-33c3-b921-f4291f719ca0
+        example: add3503c-ebff-3875-93af-b8c6a695762b
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -456,8 +456,8 @@ endpoints:
       links:
         custom: []
         name: links
-        description: 'An object of external profile or social media links for the user.'
-        required: true
+        description: 'optional An object of external profile or social media links for the user.'
+        required: false
         example:
           github: infiniteuny
           linkedin: infiniteuny
@@ -467,10 +467,54 @@ endpoints:
         exampleWasSpecified: true
         nullable: false
         deprecated: false
+      start_date:
+        custom: []
+        name: start_date
+        description: 'The membership start date of the user. Must be a valid date. Must be a date before or equal to <code>end_date</code>.'
+        required: false
+        example: '2022-12-23'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      end_date:
+        custom: []
+        name: end_date
+        description: 'The membership end date of the user. Must be a valid date. Must be a date after or equal to <code>start_date</code>.'
+        required: false
+        example: '2052-12-22'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      is_member:
+        custom: []
+        name: is_member
+        description: 'Whether the user is a registered member.'
+        required: true
+        example: true
+        type: boolean
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      is_extraordinary:
+        custom: []
+        name: is_extraordinary
+        description: 'Whether the user is an extraordinary member.'
+        required: true
+        example: true
+        type: boolean
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
       'links.*':
         custom: []
         name: 'links.*'
-        description: 'The value or URL of an individual external profile or social media link.'
+        description: 'optional The value or URL of an individual external profile or social media link.'
         required: false
         example: 'https://example.com'
         type: string
@@ -479,23 +523,27 @@ endpoints:
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      name: architecto
-      username: architecto
-      email_address: zbailey@example.net
-      phone_number: architecto
-      student_id: architecto
-      major_id: a4855dc5-0acb-33c3-b921-f4291f719ca0
+      name: b
+      username: 'n'
+      email_address: ashly64@example.com
+      phone_number: v
+      student_id: d
+      major_id: add3503c-ebff-3875-93af-b8c6a695762b
       links:
         github: infiniteuny
         linkedin: infiniteuny
         website: 'https://www.infiniteuny.id'
         '*': 'https://example.com'
+      start_date: '2022-12-23'
+      end_date: '2052-12-22'
+      is_member: true
+      is_extraordinary: true
     fileParameters: []
     responses:
       -
         custom: []
         status: 201
-        content: '{"status":"success","data":{"user":{"id":"a4855dc5-0acb-33c3-b921-f4291f719ca0","name":"Aleen O''kon","username":"pfritsch","email_address":"christian51@leffler.com","phone_number":"+1-559-693-2083","student_id":"55366487659","major_id":"9e13baad-9e20-392f-94ab-6047f7ff6a83","links":{"github":"wnitzsche","linkedin":"balistreri.josiane","website":"http:\/\/www.wolff.info\/veritatis-excepturi-doloribus-delectus-fugit.html"},"start_date":"1995-01-30","end_date":"2006-12-03","is_member":false,"is_extraordinary":false,"created_at":"2004-12-19T17:37:22+00:00","updated_at":"1994-01-17T04:17:38+00:00","is_active":false}}}'
+        content: '{"status":"success","data":{"user":{"id":"a4855dc5-0acb-33c3-b921-f4291f719ca0","name":"Misael Runte","username":"aschuster","email_address":"ferne52@gmail.com","phone_number":"870-215-1024","student_id":"84729902083","major_id":"2d85fc8c-1f12-35b2-8d02-e99ae5c47a0e","links":{"github":"vraynor","linkedin":"jhaag","website":"http:\/\/www.kshlerin.com\/"},"start_date":"1976-06-28","end_date":"1977-02-23","is_member":true,"is_extraordinary":false,"created_at":"1990-08-06T15:04:22+00:00","updated_at":"1972-06-14T23:43:53+00:00","is_active":false}}}'
         headers: []
         description: ''
     responseFields: []
@@ -546,9 +594,9 @@ endpoints:
       name:
         custom: []
         name: name
-        description: 'The full name of the user.'
+        description: 'The full name of the user. Must not be greater than 255 characters.'
         required: false
-        example: architecto
+        example: b
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -557,9 +605,9 @@ endpoints:
       username:
         custom: []
         name: username
-        description: 'The unique username of the user.'
+        description: 'The unique username of the user. Must not be greater than 150 characters.'
         required: false
-        example: architecto
+        example: 'n'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -568,9 +616,9 @@ endpoints:
       email_address:
         custom: []
         name: email_address
-        description: 'The unique email address of the user. Must be a valid email address.'
+        description: 'The unique email address of the user. Must be a valid email address. Must not be greater than 255 characters.'
         required: false
-        example: zbailey@example.net
+        example: ashly64@example.com
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -579,9 +627,9 @@ endpoints:
       phone_number:
         custom: []
         name: phone_number
-        description: 'The unique phone number of the user.'
+        description: 'The unique phone number of the user. Must not be greater than 255 characters.'
         required: false
-        example: architecto
+        example: v
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -590,9 +638,9 @@ endpoints:
       student_id:
         custom: []
         name: student_id
-        description: 'The unique student ID number of the user.'
+        description: 'The unique student ID number of the user. Must not be greater than 255 characters.'
         required: false
-        example: architecto
+        example: d
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -603,7 +651,7 @@ endpoints:
         name: major_id
         description: 'The ID of the major the user belongs to. Must be a valid UUID. Must match an existing stored value.'
         required: false
-        example: a4855dc5-0acb-33c3-b921-f4291f719ca0
+        example: add3503c-ebff-3875-93af-b8c6a695762b
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -612,7 +660,7 @@ endpoints:
       links:
         custom: []
         name: links
-        description: 'An object of external profile or social media links for the user.'
+        description: 'optional An object of external profile or social media links for the user.'
         required: false
         example:
           github: infiniteuny
@@ -623,10 +671,54 @@ endpoints:
         exampleWasSpecified: true
         nullable: false
         deprecated: false
+      start_date:
+        custom: []
+        name: start_date
+        description: 'The membership start date of the user. Must be a valid date. Must be a date before or equal to <code>end_date</code>.'
+        required: false
+        example: '2022-12-23'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      end_date:
+        custom: []
+        name: end_date
+        description: 'The membership end date of the user. Must be a valid date. Must be a date after or equal to <code>start_date</code>.'
+        required: false
+        example: '2052-12-22'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      is_member:
+        custom: []
+        name: is_member
+        description: 'Whether the user is a registered member.'
+        required: false
+        example: true
+        type: boolean
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      is_extraordinary:
+        custom: []
+        name: is_extraordinary
+        description: 'Whether the user is an extraordinary member.'
+        required: false
+        example: true
+        type: boolean
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
       'links.*':
         custom: []
         name: 'links.*'
-        description: 'The value or URL of an individual external profile or social media link.'
+        description: 'optional The value or URL of an individual external profile or social media link.'
         required: false
         example: 'https://example.com'
         type: string
@@ -635,23 +727,27 @@ endpoints:
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      name: architecto
-      username: architecto
-      email_address: zbailey@example.net
-      phone_number: architecto
-      student_id: architecto
-      major_id: a4855dc5-0acb-33c3-b921-f4291f719ca0
+      name: b
+      username: 'n'
+      email_address: ashly64@example.com
+      phone_number: v
+      student_id: d
+      major_id: add3503c-ebff-3875-93af-b8c6a695762b
       links:
         github: infiniteuny
         linkedin: infiniteuny
         website: 'https://www.infiniteuny.id'
         '*': 'https://example.com'
+      start_date: '2022-12-23'
+      end_date: '2052-12-22'
+      is_member: true
+      is_extraordinary: true
     fileParameters: []
     responses:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"user":{"id":"a4855dc5-0acb-33c3-b921-f4291f719ca0","name":"Aleen O''kon","username":"wbatz","email_address":"oking@hotmail.com","phone_number":"717.994.2329","student_id":"15159750740","major_id":"d6795ffc-5469-39cc-b8a3-ff26d1b1d12a","links":{"github":"oreilly.jacques","linkedin":"anderson.herbert","website":"http:\/\/www.cruickshank.com\/rerum-ex-repellendus-assumenda-et"},"start_date":"1985-03-25","end_date":"1981-01-06","is_member":false,"is_extraordinary":false,"created_at":"1990-02-21T11:33:37+00:00","updated_at":"1992-04-28T03:30:54+00:00","is_active":false}}}'
+        content: '{"status":"success","data":{"user":{"id":"a4855dc5-0acb-33c3-b921-f4291f719ca0","name":"Mittie Considine","username":"hirthe.theo","email_address":"leo34@hotmail.com","phone_number":"(678) 471-7515","student_id":"86114153088","major_id":"29635f5e-45e3-3a71-90b8-942cfd8ffe97","links":{"github":"tleuschke","linkedin":"pauline09","website":"http:\/\/www.haag.org\/distinctio-eum-doloremque-id-aut-libero-aliquam-veniam-corporis"},"start_date":"2022-04-06","end_date":"2022-08-28","is_member":false,"is_extraordinary":true,"created_at":"1987-09-09T20:41:34+00:00","updated_at":"2008-12-09T16:38:02+00:00","is_active":false}}}'
         headers: []
         description: ''
     responseFields: []
@@ -704,7 +800,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"user":{"id":"bfc53181-d647-36b2-9080-f9c2b76006f4","name":"Rogers Leuschke Phd","username":"ashtyn.oconnell","email_address":"pagac.skylar@yahoo.com","phone_number":"260-842-0483","student_id":"16934464815","major_id":"cd7c94c7-777c-3bc2-ab81-c1d1c184670a","links":{"github":"moises37","linkedin":"edna59","website":"http:\/\/www.braun.org\/et-dolores-quia-maiores"},"start_date":"2020-09-15","end_date":"1979-04-08","is_member":false,"is_extraordinary":true,"created_at":"1986-02-19T08:35:51+00:00","updated_at":"2020-11-25T23:19:01+00:00","is_active":false}}}'
+        content: '{"status":"success","data":{"user":{"id":"bfc53181-d647-36b2-9080-f9c2b76006f4","name":"Pearl Hauck Sr.","username":"alayna44","email_address":"okeefe.isidro@yahoo.com","phone_number":"1-915-230-6227","student_id":"87072336780","major_id":"690f4e21-70e0-3516-8ade-d6c679dacb9e","links":{"github":"jhaag","linkedin":"daphne59","website":"http:\/\/ankunding.biz\/veniam-corporis-dolorem-mollitia"},"start_date":"1989-07-26","end_date":"1989-09-15","is_member":true,"is_extraordinary":true,"created_at":"1976-01-18T11:57:10+00:00","updated_at":"2008-12-25T14:48:47+00:00","is_active":false}}}'
         headers: []
         description: ''
     responseFields: []

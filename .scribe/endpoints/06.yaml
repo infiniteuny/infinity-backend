@@ -119,7 +119,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"community_group_admins":[{"id":"9e13baad-9e20-392f-94ab-6047f7ff6a83","group_id":"f0b41b1f-4d8e-3b0d-b54e-b367d8431199","year":"1972","is_active":true,"created_at":"1990-08-16T03:48:08+00:00","updated_at":"1972-06-24T12:27:39+00:00"},{"id":"2d85fc8c-1f12-35b2-8d02-e99ae5c47a0e","group_id":"45e62725-5da9-35c7-82db-977f64d08292","year":"1987","is_active":true,"created_at":"1976-01-28T00:40:57+00:00","updated_at":"2009-01-04T03:32:34+00:00"}],"meta":{"per_page":10,"prev_cursor":null,"next_cursor":null}}}'
+        content: '{"status":"success","data":{"community_group_admins":[{"id":"059ffae6-4971-3f23-8391-b192f2fa1ad0","group_id":"0fc57e1e-c6be-3ef4-944d-b1f04a4a2245","year":2085,"is_active":false,"created_at":"1999-09-08T12:42:01+00:00","updated_at":"2005-08-04T23:20:27+00:00"},{"id":"429660b5-2cea-3882-a344-9bc08d283061","group_id":"217b847c-3c0c-3c45-a41f-a460aae773e5","year":2063,"is_active":false,"created_at":"1978-05-14T22:39:41+00:00","updated_at":"2025-04-01T21:35:30+00:00"}],"meta":{"per_page":10,"prev_cursor":null,"next_cursor":null}}}'
         headers: []
         description: ''
     responseFields: []
@@ -179,7 +179,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"community_group_admin":{"id":"a4855dc5-0acb-33c3-b921-f4291f719ca0","group_id":"c90237e9-ced5-3af6-88ea-84aeaa148878","year":"1996","is_active":true,"created_at":"2018-02-05T17:31:50+00:00","updated_at":"2019-04-10T00:41:00+00:00"}}}'
+        content: '{"status":"success","data":{"community_group_admin":{"id":"a4855dc5-0acb-33c3-b921-f4291f719ca0","group_id":"21c4122b-d554-3723-966c-6d723ea5293f","year":1966,"is_active":true,"created_at":"1996-05-25T22:30:23+00:00","updated_at":"2019-12-24T01:51:31+00:00"}}}'
         headers: []
         description: ''
     responseFields: []
@@ -214,9 +214,9 @@ endpoints:
       year:
         custom: []
         name: year
-        description: 'The service period year of the community group administration.'
+        description: 'The service period year of the community group administration. Must be between 1901 and 2155.'
         required: true
-        example: 16
+        example: 1902
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -227,21 +227,21 @@ endpoints:
         name: is_active
         description: 'Whether this community group administration period is currently active.'
         required: true
-        example: false
+        example: true
         type: boolean
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      year: 16
-      is_active: false
+      year: 1902
+      is_active: true
     fileParameters: []
     responses:
       -
         custom: []
         status: 201
-        content: '{"status":"success","data":{"community_group_admin":{"id":"a4855dc5-0acb-33c3-b921-f4291f719ca0","group_id":"c90237e9-ced5-3af6-88ea-84aeaa148878","year":"1996","is_active":true,"created_at":"2018-02-05T17:31:49+00:00","updated_at":"2019-04-10T00:40:59+00:00"}}}'
+        content: '{"status":"success","data":{"community_group_admin":{"id":"a4855dc5-0acb-33c3-b921-f4291f719ca0","group_id":"add3503c-ebff-3875-93af-b8c6a695762b","year":1935,"is_active":true,"created_at":"2018-01-27T04:48:04+00:00","updated_at":"2019-03-31T11:57:14+00:00"}}}'
         headers: []
         description: ''
     responseFields: []
@@ -292,9 +292,9 @@ endpoints:
       year:
         custom: []
         name: year
-        description: 'The service period year of the community group administration.'
+        description: 'The service period year of the community group administration. Must be between 1901 and 2155.'
         required: false
-        example: 16
+        example: 1902
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -305,21 +305,21 @@ endpoints:
         name: is_active
         description: 'Whether this community group administration period is currently active.'
         required: false
-        example: true
+        example: false
         type: boolean
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      year: 16
-      is_active: true
+      year: 1902
+      is_active: false
     fileParameters: []
     responses:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"community_group_admin":{"id":"a4855dc5-0acb-33c3-b921-f4291f719ca0","group_id":"c90237e9-ced5-3af6-88ea-84aeaa148878","year":"1996","is_active":true,"created_at":"2018-02-05T17:31:49+00:00","updated_at":"2019-04-10T00:40:59+00:00"}}}'
+        content: '{"status":"success","data":{"community_group_admin":{"id":"a4855dc5-0acb-33c3-b921-f4291f719ca0","group_id":"c3b6b42e-3a0f-3935-b28d-cb767f8a2a0a","year":2078,"is_active":true,"created_at":"2019-03-31T11:57:14+00:00","updated_at":"2007-02-06T15:39:03+00:00"}}}'
         headers: []
         description: ''
     responseFields: []
@@ -372,7 +372,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"community_group_admin":{"id":"bfc53181-d647-36b2-9080-f9c2b76006f4","group_id":"5d093e7f-5aae-3aa3-bece-f6e784dcbd67","year":"2010","is_active":true,"created_at":"2020-05-23T06:21:42+00:00","updated_at":"1983-05-17T03:07:42+00:00"}}}'
+        content: '{"status":"success","data":{"community_group_admin":{"id":"bfc53181-d647-36b2-9080-f9c2b76006f4","group_id":"deea2dce-ea5d-340f-90ce-c06cddd4c879","year":1990,"is_active":true,"created_at":"2010-02-02T07:12:20+00:00","updated_at":"2022-05-01T02:52:58+00:00"}}}'
         headers: []
         description: ''
     responseFields: []

@@ -122,7 +122,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"competition_organizer_types":[{"id":"bfc53181-d647-36b2-9080-f9c2b76006f4","name":"Quidem","weight":1421700432,"created_at":"2010-02-11T19:56:05+00:00","updated_at":"2022-05-10T15:36:43+00:00"},{"id":"deea2dce-ea5d-340f-90ce-c06cddd4c879","name":"Odit","weight":240490034,"created_at":"1981-08-02T14:53:48+00:00","updated_at":"1973-05-13T02:25:11+00:00"}],"meta":{"per_page":10,"prev_cursor":null,"next_cursor":null}}}'
+        content: '{"status":"success","data":{"competition_organizer_types":[{"id":"bfc53181-d647-36b2-9080-f9c2b76006f4","name":"Quidem","weight":33,"created_at":"2010-02-02T07:12:19+00:00","updated_at":"2022-05-01T02:52:57+00:00"},{"id":"deea2dce-ea5d-340f-90ce-c06cddd4c879","name":"Odit","weight":35,"created_at":"1981-07-24T02:10:02+00:00","updated_at":"1973-05-03T13:41:25+00:00"}],"meta":{"per_page":10,"prev_cursor":null,"next_cursor":null}}}'
         headers: []
         description: ''
     responseFields: []
@@ -160,9 +160,9 @@ endpoints:
       name:
         custom: []
         name: name
-        description: 'The name of the competition organizer type.'
+        description: 'The name of the competition organizer type. Must not be greater than 255 characters.'
         required: true
-        example: architecto
+        example: b
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -171,23 +171,23 @@ endpoints:
       weight:
         custom: []
         name: weight
-        description: 'The scoring weight of the competition organizer type. Must be between 0 and 2147483647.'
+        description: 'The scoring weight of the competition organizer type. Must be at least 0. Must not be greater than 1000.'
         required: true
-        example: 1
+        example: 22
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      name: architecto
-      weight: 1
+      name: b
+      weight: 22
     fileParameters: []
     responses:
       -
         custom: []
         status: 201
-        content: '{"status":"success","data":{"competition_organizer_type":{"id":"6b72fe4a-5b40-307c-bc24-f79acf9a1bb9","name":"Quos","weight":481516916,"created_at":"2020-01-02T14:35:16+00:00","updated_at":"2018-02-05T17:31:49+00:00"}}}'
+        content: '{"status":"success","data":{"competition_organizer_type":{"id":"6b72fe4a-5b40-307c-bc24-f79acf9a1bb9","name":"Quos","weight":65,"created_at":"2019-12-24T01:51:30+00:00","updated_at":"2018-01-27T04:48:03+00:00"}}}'
         headers: []
         description: ''
     responseFields: []
@@ -251,7 +251,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"competition_organizer_type":{"id":"bfc53181-d647-36b2-9080-f9c2b76006f4","name":"Quidem","weight":1421700432,"created_at":"2010-02-11T19:56:05+00:00","updated_at":"2022-05-10T15:36:43+00:00"}}}'
+        content: '{"status":"success","data":{"competition_organizer_type":{"id":"bfc53181-d647-36b2-9080-f9c2b76006f4","name":"Quidem","weight":33,"created_at":"2010-02-02T07:12:19+00:00","updated_at":"2022-05-01T02:52:57+00:00"}}}'
         headers: []
         description: ''
     responseFields: []
@@ -302,9 +302,9 @@ endpoints:
       name:
         custom: []
         name: name
-        description: 'The name of the competition organizer type.'
+        description: 'The name of the competition organizer type. Must not be greater than 255 characters.'
         required: false
-        example: architecto
+        example: b
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -313,23 +313,23 @@ endpoints:
       weight:
         custom: []
         name: weight
-        description: 'The scoring weight of the competition organizer type. Must be between 0 and 2147483647.'
+        description: 'The scoring weight of the competition organizer type. Must be at least 0. Must not be greater than 1000.'
         required: false
-        example: 1
+        example: 22
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      name: architecto
-      weight: 1
+      name: b
+      weight: 22
     fileParameters: []
     responses:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"competition_organizer_type":{"id":"6b72fe4a-5b40-307c-bc24-f79acf9a1bb9","name":"Quos","weight":481516916,"created_at":"2020-01-02T14:35:16+00:00","updated_at":"2018-02-05T17:31:49+00:00"}}}'
+        content: '{"status":"success","data":{"competition_organizer_type":{"id":"6b72fe4a-5b40-307c-bc24-f79acf9a1bb9","name":"Quos","weight":65,"created_at":"2019-12-24T01:51:30+00:00","updated_at":"2018-01-27T04:48:03+00:00"}}}'
         headers: []
         description: ''
     responseFields: []
@@ -382,7 +382,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"competition_organizer_type":{"id":"bfc53181-d647-36b2-9080-f9c2b76006f4","name":"Quidem","weight":1421700432,"created_at":"2010-02-11T19:56:05+00:00","updated_at":"2022-05-10T15:36:43+00:00"}}}'
+        content: '{"status":"success","data":{"competition_organizer_type":{"id":"bfc53181-d647-36b2-9080-f9c2b76006f4","name":"Quidem","weight":33,"created_at":"2010-02-02T07:12:19+00:00","updated_at":"2022-05-01T02:52:57+00:00"}}}'
         headers: []
         description: ''
     responseFields: []

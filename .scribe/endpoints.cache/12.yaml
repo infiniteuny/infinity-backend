@@ -39,7 +39,7 @@ endpoints:
       includes:
         custom: []
         name: includes
-        description: 'Comma-separated list of relationships to include. Allowed values: `major`, `major.degree`, `major.faculty`, `personas`, `groups`, `permissions`.'
+        description: 'Comma-separated list of relationships to include. Allowed values: `major`, `major.degree`, `major.faculty`, `personas`, `groups`, `permissions`. (`groups` and `permissions` require authentication).'
         required: false
         example: null
         type: string
@@ -50,7 +50,7 @@ endpoints:
       'filters[sso_id]':
         custom: []
         name: 'filters[sso_id]'
-        description: 'Filter by exact `sso_id`.'
+        description: 'Filter by exact `sso_id`. Requires authentication.'
         required: false
         example: null
         type: string
@@ -69,10 +69,21 @@ endpoints:
         exampleWasSpecified: false
         nullable: false
         deprecated: false
+      'filters[username]':
+        custom: []
+        name: 'filters[username]'
+        description: 'Filter by partial `username`.'
+        required: false
+        example: null
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
       'filters[email_address]':
         custom: []
         name: 'filters[email_address]'
-        description: 'Filter by partial `email_address`.'
+        description: 'Filter by `email_address` (single-value case-insensitive exact match when unauthenticated; partial match when authenticated).'
         required: false
         example: null
         type: string
@@ -83,7 +94,7 @@ endpoints:
       'filters[phone_number]':
         custom: []
         name: 'filters[phone_number]'
-        description: 'Filter by partial `phone_number`.'
+        description: 'Filter by partial `phone_number`. Requires authentication.'
         required: false
         example: null
         type: string
@@ -94,7 +105,7 @@ endpoints:
       'filters[student_id]':
         custom: []
         name: 'filters[student_id]'
-        description: 'Filter by partial `student_id`.'
+        description: 'Filter by `student_id` (single-value case-insensitive exact match when unauthenticated; partial match when authenticated).'
         required: false
         example: null
         type: string
@@ -182,7 +193,7 @@ endpoints:
       sorts:
         custom: []
         name: sorts
-        description: 'Comma-separated list of fields to sort by. Prefix with `-` for descending order. Allowed values: `id`, `name`, `email_address`, `phone_number`, `student_id`, `major_id`, `start_date`, `end_date`, `is_member`, `is_extraordinary`, `created_at`, `updated_at`. Default: `-id`.'
+        description: 'Comma-separated list of fields to sort by. Prefix with `-` for descending order. Allowed values: `id`, `name`, `username`, `email_address`, `phone_number`, `student_id`, `major_id`, `start_date`, `end_date`, `is_member`, `is_extraordinary`, `created_at`, `updated_at`. Default: `-id`. (`email_address`, `phone_number`, and `student_id` require authentication).'
         required: false
         example: null
         type: string
@@ -221,7 +232,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"community_group_members":[{"id":"a4855dc5-0acb-33c3-b921-f4291f719ca0","name":"Aleen O''kon","username":"lafayette.considine","email_address":"cormier.nick@cruickshank.com","phone_number":"1-619-829-0034","student_id":"22573636336","major_id":"1cdf7bf0-e381-3a72-a922-e680daa4dd16","links":{"github":"carey67","linkedin":"sleffler","website":"http:\/\/vonrueden.com\/"},"start_date":"2020-03-13","end_date":"1985-12-26","is_member":true,"is_extraordinary":true,"created_at":"2001-10-08T09:41:34+00:00","updated_at":"1974-09-25T13:00:08+00:00","membership":{"id":"b1acb002-2839-312b-9bbc-3ecc71af48bf","user_id":"a4855dc5-0acb-33c3-b921-f4291f719ca0","community_group_id":"5f936efd-e185-3891-a84d-e9ea08ed9d45","created_at":"2013-02-14T00:13:02+00:00","updated_at":"1976-07-08T01:42:24+00:00"},"is_active":false},{"id":"1e9be565-c31b-3b43-8646-66a4d676e89f","name":"Mr. Madisen Schaden","username":"colt.balistreri","email_address":"kirsten.ward@yahoo.com","phone_number":"(669) 328-9388","student_id":"71410895686","major_id":"cc18252a-110c-3e9b-83cc-81f0ab1d55ab","links":{"github":"roxanne81","linkedin":"modesta58","website":"http:\/\/www.doyle.net\/reiciendis-quia-perspiciatis-deserunt-ducimus-corrupti-et.html"},"start_date":"2014-08-30","end_date":"1977-08-10","is_member":false,"is_extraordinary":true,"created_at":"2022-02-01T15:38:44+00:00","updated_at":"1986-02-19T08:35:51+00:00","membership":{"id":"731b4d16-074d-3a29-a7a0-de30158b742d","user_id":"1e9be565-c31b-3b43-8646-66a4d676e89f","community_group_id":"241611a0-a07b-352b-9f83-f15a091959e3","created_at":"1998-03-02T23:58:28+00:00","updated_at":"2021-02-03T11:32:02+00:00"},"is_active":false}],"meta":{"per_page":10,"prev_cursor":null,"next_cursor":null}}}'
+        content: '{"status":"success","data":{"community_group_members":[{"id":"a4855dc5-0acb-33c3-b921-f4291f719ca0","name":"Aleen O''kon","username":"jdach","email_address":"dare.emelie@gmail.com","phone_number":"+14324666067","student_id":"16805762791","major_id":"8529678e-de6b-32f2-9f70-231a0d681563","links":{"github":"mitchell.matilda","linkedin":"jleffler","website":"http:\/\/schultz.com\/fugit-deleniti-distinctio-eum-doloremque-id-aut-libero"},"start_date":"1990-08-06","end_date":"1991-05-30","is_member":false,"is_extraordinary":true,"created_at":"2022-04-06T15:59:24+00:00","updated_at":"1975-07-10T01:22:31+00:00","membership":{"id":"1df0d726-07cf-39dc-9280-74563f231abd","user_id":"a4855dc5-0acb-33c3-b921-f4291f719ca0","community_group_id":"2024410d-26cd-3763-b1f0-31011d306e58","created_at":"2008-12-25T14:48:48+00:00","updated_at":"2021-03-28T12:52:13+00:00"},"is_active":false},{"id":"079d22ad-aa1d-3464-af6a-6f1ca215693f","name":"Graham Crist V","username":"zachery.fadel","email_address":"garett.runolfsson@yahoo.com","phone_number":"(920) 661-0057","student_id":"72400663863","major_id":"2b00b869-9453-35b6-a503-fd7fd076b584","links":{"github":"tressa41","linkedin":"pearline37","website":"http:\/\/marquardt.net\/doloribus-fugiat-ut-aut-deserunt-et"},"start_date":"2013-08-08","end_date":"2014-05-11","is_member":false,"is_extraordinary":false,"created_at":"2014-11-14T12:30:09+00:00","updated_at":"1977-04-12T16:06:29+00:00","membership":{"id":"c0d3c94f-efff-381b-8555-ec7a10e82753","user_id":"079d22ad-aa1d-3464-af6a-6f1ca215693f","community_group_id":"1f8aa08b-069b-384f-91a9-1371486fc32b","created_at":"1979-09-27T10:37:29+00:00","updated_at":"2012-06-13T23:11:48+00:00"},"is_active":false}],"meta":{"per_page":10,"prev_cursor":null,"next_cursor":null}}}'
         headers: []
         description: ''
     responseFields: []
@@ -265,7 +276,7 @@ endpoints:
       includes:
         custom: []
         name: includes
-        description: 'Comma-separated list of relationships to include. Allowed values: `major`, `major.degree`, `major.faculty`, `personas`, `groups`, `permissions`.'
+        description: 'Comma-separated list of relationships to include. Allowed values: `major`, `major.degree`, `major.faculty`, `personas`, `groups`, `permissions`. (`groups` and `permissions` require authentication).'
         required: false
         example: null
         type: string
@@ -281,7 +292,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"community_group_member":{"id":"a4855dc5-0acb-33c3-b921-f4291f719ca0","name":"Aleen O''kon","username":"lyric80","email_address":"theo.hauck@leuschke.com","phone_number":"+14324666067","student_id":"16805762791","major_id":"62b13b25-7887-3a6d-933d-9f63b76646b2","links":{"github":"jhaag","linkedin":"daphne59","website":"http:\/\/ankunding.biz\/veniam-corporis-dolorem-mollitia"},"start_date":"1989-07-26","end_date":"1987-09-19","is_member":true,"is_extraordinary":false,"created_at":"2009-01-04T03:32:34+00:00","updated_at":"2021-03-28T12:52:13+00:00","membership":{"id":"8529678e-de6b-32f2-9f70-231a0d681563","user_id":"a4855dc5-0acb-33c3-b921-f4291f719ca0","community_group_id":"3a87aacf-b9fa-3196-a711-8910cad3c293","created_at":"1973-04-17T03:46:14+00:00","updated_at":"2001-02-10T12:16:09+00:00"},"is_active":false}}}'
+        content: '{"status":"success","data":{"community_group_member":{"id":"a4855dc5-0acb-33c3-b921-f4291f719ca0","name":"Mrs. Justina Gaylord","username":"lexus42","email_address":"antonio24@hirthe.com","phone_number":"1-989-272-7365","student_id":"74598470434","major_id":"29635f5e-45e3-3a71-90b8-942cfd8ffe97","links":{"github":"bailee15","linkedin":"mitchell.matilda","website":"http:\/\/www.leffler.info\/quis-adipisci-molestias-fugit-deleniti-distinctio-eum"},"start_date":"1976-06-28","end_date":"1977-04-21","is_member":true,"is_extraordinary":false,"created_at":"1990-08-06T15:04:22+00:00","updated_at":"1972-06-14T23:43:53+00:00","membership":{"id":"2d85fc8c-1f12-35b2-8d02-e99ae5c47a0e","user_id":"a4855dc5-0acb-33c3-b921-f4291f719ca0","community_group_id":"45e62725-5da9-35c7-82db-977f64d08292","created_at":"1987-09-09T20:41:35+00:00","updated_at":"2008-12-09T16:38:03+00:00"},"is_active":false}}}'
         headers: []
         description: ''
     responseFields: []
@@ -343,7 +354,7 @@ endpoints:
       -
         custom: []
         status: 201
-        content: '{"status":"success","data":{"community_group_member":{"id":"6b72fe4a-5b40-307c-bc24-f79acf9a1bb9","name":"Mr. Gerhard Dach Jr.","username":"emanuel.emmerich","email_address":"green.doris@gmail.com","phone_number":"269-915-6037","student_id":"69538059950","major_id":"af49b819-28db-33bd-b66b-66e0bad1c5fa","links":{"github":"garett.runolfsson","linkedin":"mayert.margaretta","website":"http:\/\/marvin.net\/officiis-corporis-nesciunt-ut.html"},"start_date":"2008-10-27","end_date":"2017-02-20","is_member":true,"is_extraordinary":true,"created_at":"1978-03-09T09:25:25+00:00","updated_at":"1973-07-07T05:31:42+00:00","membership":{"id":"741f623f-132b-3692-ab2c-a09b08acdad6","user_id":"6b72fe4a-5b40-307c-bc24-f79acf9a1bb9","community_group_id":"95fbc6f1-62ad-37e9-b66f-26b48c54c413","created_at":"1977-05-02T01:48:41+00:00","updated_at":"1997-05-28T13:09:02+00:00"},"is_active":false}}}'
+        content: '{"status":"success","data":{"community_group_member":{"id":"6b72fe4a-5b40-307c-bc24-f79acf9a1bb9","name":"Vesta Schuster Phd","username":"breitenberg.gilbert","email_address":"price.amber@dare.org","phone_number":"+1.805.658.9606","student_id":"72349499898","major_id":"56db1203-2e82-3de6-a828-ead32bd52d27","links":{"github":"sleffler","linkedin":"matilda.feeney","website":"http:\/\/www.glover.biz\/"},"start_date":"2001-09-28","end_date":"2002-09-27","is_member":true,"is_extraordinary":false,"created_at":"1986-05-02T03:56:37+00:00","updated_at":"2020-06-08T16:17:08+00:00","membership":{"id":"9e13baad-9e20-392f-94ab-6047f7ff6a83","user_id":"6b72fe4a-5b40-307c-bc24-f79acf9a1bb9","community_group_id":"f0b41b1f-4d8e-3b0d-b54e-b367d8431199","created_at":"1972-05-04T04:10:46+00:00","updated_at":"1990-08-06T15:04:21+00:00"},"is_active":false}}}'
         headers: []
         description: ''
     responseFields: []
@@ -409,7 +420,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"community_group_member":{"id":"6b72fe4a-5b40-307c-bc24-f79acf9a1bb9","name":"Mr. Gerhard Dach Jr.","username":"edmund.dare","email_address":"edna59@gmail.com","phone_number":"973-982-7468","student_id":"46514850820","major_id":"fcba8e73-dfba-3576-8ee2-226f12ade1a7","links":{"github":"oklocko","linkedin":"zstanton","website":"http:\/\/www.glover.com\/aut-molestiae-sunt-suscipit-doloribus-fugiat"},"start_date":"2009-10-13","end_date":"1986-11-14","is_member":false,"is_extraordinary":true,"created_at":"2013-08-18T09:37:20+00:00","updated_at":"2004-06-18T14:00:35+00:00","membership":{"id":"0946df97-37a5-38d3-ad41-d635320184d0","user_id":"6b72fe4a-5b40-307c-bc24-f79acf9a1bb9","community_group_id":"e01e6c64-459d-37af-9000-f6cce4a86480","created_at":"1984-07-31T07:16:16+00:00","updated_at":"1971-08-02T05:36:21+00:00"},"is_active":false}}}'
+        content: '{"status":"success","data":{"community_group_member":{"id":"6b72fe4a-5b40-307c-bc24-f79acf9a1bb9","name":"Mr. Gilbert Swift V","username":"imclaughlin","email_address":"feeney.demarcus@gmail.com","phone_number":"559.897.7788","student_id":"55159266794","major_id":"fecaf9fe-6060-39af-b373-7563b93c16ba","links":{"github":"madisen51","linkedin":"colt.balistreri","website":"https:\/\/doyle.com\/blanditiis-odio-veritatis-excepturi-doloribus-delectus-fugit.html"},"start_date":"1995-01-30","end_date":"1995-10-18","is_member":false,"is_extraordinary":false,"created_at":"2004-12-10T04:53:36+00:00","updated_at":"1994-01-07T15:33:52+00:00","membership":{"id":"067d00f5-e958-3b01-bc80-7e5e367be869","user_id":"6b72fe4a-5b40-307c-bc24-f79acf9a1bb9","community_group_id":"f5450c36-cbb4-3022-a48d-b1c1bcd285aa","created_at":"2005-09-29T05:08:01+00:00","updated_at":"1989-07-02T16:19:40+00:00"},"is_active":false}}}'
         headers: []
         description: ''
     responseFields: []
@@ -462,7 +473,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"community_group_member":{"id":"bfc53181-d647-36b2-9080-f9c2b76006f4","name":"Rogers Leuschke Phd","username":"wortiz","email_address":"rosario67@hotmail.com","phone_number":"417.371.0142","student_id":"87316739735","major_id":"cff91250-116d-33fa-9960-45f37e530838","links":{"github":"rswaniawski","linkedin":"marquardt.zion","website":"http:\/\/halvorson.biz\/deserunt-et-error-neque-recusandae-et.html"},"start_date":"2014-11-14","end_date":"1977-04-22","is_member":true,"is_extraordinary":false,"created_at":"1971-08-02T05:36:21+00:00","updated_at":"2001-03-13T12:24:20+00:00","membership":{"id":"510b150e-bfa1-36ba-b088-8165c1e72ccd","user_id":"bfc53181-d647-36b2-9080-f9c2b76006f4","community_group_id":"4b1a329e-a402-3093-aea9-bc42dfb85174","created_at":"1986-01-17T13:13:50+00:00","updated_at":"2007-01-11T02:42:49+00:00"},"is_active":false}}}'
+        content: '{"status":"success","data":{"community_group_member":{"id":"bfc53181-d647-36b2-9080-f9c2b76006f4","name":"Rogers Leuschke Phd","username":"pfritsch","email_address":"cbeier@gmail.com","phone_number":"731.688.3974","student_id":"60040780716","major_id":"45d1e1f4-e38d-3971-92c7-6d933b3b67fa","links":{"github":"bcruickshank","linkedin":"modesta58","website":"http:\/\/www.doyle.net\/reiciendis-quia-perspiciatis-deserunt-ducimus-corrupti-et.html"},"start_date":"2014-08-30","end_date":"2014-10-10","is_member":false,"is_extraordinary":false,"created_at":"2020-09-05T20:35:56+00:00","updated_at":"1979-04-08T12:14:02+00:00","membership":{"id":"1470dbfb-09b2-390a-9691-9f19035d3dd5","user_id":"bfc53181-d647-36b2-9080-f9c2b76006f4","community_group_id":"42f239cd-a16b-310b-84e7-33f825bcd12f","created_at":"2020-11-16T10:35:15+00:00","updated_at":"2008-10-27T21:38:51+00:00"},"is_active":false}}}'
         headers: []
         description: ''
     responseFields: []
