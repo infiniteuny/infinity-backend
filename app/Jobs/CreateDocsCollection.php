@@ -2,27 +2,19 @@
 
 namespace App\Jobs;
 
-use App\Data\Outline\Collection as OutlineCollection;
-use App\Enums\OutlinePermission;
 use App\Models\Group;
 use App\Models\GroupIntegration;
 use App\Services\OutlineService;
-use App\Services\OutlineServiceImpl;
 use DateTimeInterface;
 use Illuminate\Contracts\Queue\ShouldBeUniqueUntilProcessing;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
-use Illuminate\Http\Client\RequestException;
 use Illuminate\Queue\Middleware\WithoutOverlapping;
 use Illuminate\Support\Facades\DB;
-use RuntimeException;
-use Spatie\LaravelData\Optional;
 
 class CreateDocsCollection implements ShouldBeUniqueUntilProcessing, ShouldQueue
 {
     use Queueable;
-
-    private const PAGE_LIMIT = 100;
 
     public bool $deleteWhenMissingModels = true;
 
@@ -84,7 +76,7 @@ class CreateDocsCollection implements ShouldBeUniqueUntilProcessing, ShouldQueue
      */
     public function handle(OutlineService $outlineService): void
     {
-        if ($outlineService instanceof OutlineServiceImpl && ! $outlineService->isConfigured()) {
+        if (! $outlineService->isConfigured()) {
             return;
         }
 
@@ -104,11 +96,16 @@ class CreateDocsCollection implements ShouldBeUniqueUntilProcessing, ShouldQueue
             return;
         }
 
-        $collection = $this->findOrCreateCollection($outlineService, $this->collectionName);
-        $collectionId = $this->requireRemoteId($collection->id, 'collection');
-        $synced = $this->syncCollectionGroups($outlineService, $collectionId, $owningGroupId);
+        $owningGroupFound = true;
+        $collectionId = $outlineService->syncCollection(
+            name: $this->collectionName,
+            owningGroupId: $owningGroupId,
+            docsCollectionId: null,
+            readOnlyGroupIds: $this->readOnlyGroupIds,
+            owningGroupFound: $owningGroupFound,
+        );
 
-        DB::transaction(function () use ($group, $collectionId, $owningGroupId, $synced, $syncedAt) {
+        DB::transaction(function () use ($group, $collectionId, $owningGroupId, $owningGroupFound, $syncedAt) {
             $fresh = GroupIntegration::where('group_id', $group->id)
                 ->lockForUpdate()
                 ->first();
@@ -119,7 +116,7 @@ class CreateDocsCollection implements ShouldBeUniqueUntilProcessing, ShouldQueue
 
             $fresh->docs_collection_id = $collectionId;
 
-            if (! $synced) {
+            if (! $owningGroupFound) {
                 $fresh->docs_collection_last_synced_at = null;
 
                 if ($fresh->docs_group_id === $owningGroupId) {
@@ -132,105 +129,5 @@ class CreateDocsCollection implements ShouldBeUniqueUntilProcessing, ShouldQueue
 
             $fresh->save();
         });
-    }
-
-    private function syncCollectionGroups(
-        OutlineService $outlineService,
-        string $collectionId,
-        string $owningGroupId,
-    ): bool {
-        try {
-            $outlineService->addGroupToCollection($collectionId, $owningGroupId, OutlinePermission::READ_WRITE);
-        } catch (RequestException $exception) {
-            if ($exception->response?->status() !== 404) {
-                throw $exception;
-            }
-
-            return false;
-        }
-
-        $readOnlyGroupIds = array_values(array_unique(array_filter(
-            array_map(fn ($id) => is_string($id) ? trim($id) : '', $this->readOnlyGroupIds),
-            fn (string $groupId) => $groupId !== '' && $groupId !== $owningGroupId,
-        )));
-
-        foreach ($readOnlyGroupIds as $groupId) {
-            $outlineService->addGroupToCollection($collectionId, $groupId, OutlinePermission::READ);
-        }
-
-        return true;
-    }
-
-    private function findOrCreateCollection(OutlineService $outlineService, string $name): OutlineCollection
-    {
-        $offset = 0;
-
-        do {
-            $collections = $outlineService->listCollections([
-                'limit' => self::PAGE_LIMIT,
-                'offset' => $offset,
-            ]);
-
-            $matched = $collections->first(
-                fn (OutlineCollection $collection) => is_string($collection->name) && $collection->name === $name
-            );
-
-            if ($matched !== null) {
-                $matchedId = $this->requireRemoteId($matched->id, 'collection');
-
-                if (is_string($matched->permission)) {
-                    $updated = $outlineService->updateCollection($matchedId, new OutlineCollection(
-                        id: Optional::create(),
-                        name: $name,
-                        description: Optional::create(),
-                        permission: null,
-                        icon: Optional::create(),
-                        color: Optional::create(),
-                        sharing: Optional::create(),
-                        url: Optional::create(),
-                        urlId: Optional::create(),
-                    ));
-
-                    $this->requireRemoteId($updated->id, 'collection');
-
-                    return $updated;
-                }
-
-                return $matched;
-            }
-
-            $offset += self::PAGE_LIMIT;
-        } while ($collections->count() === self::PAGE_LIMIT);
-
-        $created = $outlineService->createCollection(new OutlineCollection(
-            id: Optional::create(),
-            name: $name,
-            description: Optional::create(),
-            permission: null,
-            icon: Optional::create(),
-            color: Optional::create(),
-            sharing: Optional::create(),
-            url: Optional::create(),
-            urlId: Optional::create(),
-        ));
-
-        $this->requireRemoteId($created->id, 'collection');
-
-        return $created;
-    }
-
-    private function requireRemoteId(mixed $id, string $resource): string
-    {
-        if ($id instanceof Optional || ! is_scalar($id) || is_bool($id)) {
-            throw new RuntimeException("Outline {$resource} response is missing a valid scalar id.");
-        }
-
-        $normalized = trim((string) $id);
-
-        if ($normalized === '') {
-            throw new RuntimeException("Outline {$resource} response returned an empty id.");
-        }
-
-        return $normalized;
     }
 }

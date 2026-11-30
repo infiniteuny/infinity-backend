@@ -342,6 +342,19 @@ class UserControllerTest extends TestCase
             $this->assertSame('2026-01-01 00:00:00', $unrelatedGroup->updated_at->format('Y-m-d H:i:s'));
             $this->assertSoftDeleted('tokens', ['id' => $activeToken->id]);
 
+            Carbon::setTestNow('2026-01-01 02:30:00');
+
+            $this->actingAs($this->alice, 'api_headers')
+                ->putJson("/v1/users/{$this->malice->id}", [
+                    'name' => 'Malice Renamed',
+                ])
+                ->assertOk();
+
+            $memberGroup->refresh();
+            $unrelatedGroup->refresh();
+            $this->assertSame('2026-01-01 02:30:00', $memberGroup->updated_at->format('Y-m-d H:i:s'));
+            $this->assertSame('2026-01-01 00:00:00', $unrelatedGroup->updated_at->format('Y-m-d H:i:s'));
+
             Carbon::setTestNow('2026-01-01 03:00:00');
 
             $this->actingAs($this->alice, 'api_headers')

@@ -2,82 +2,43 @@
 
 namespace App\Services;
 
-use App\Data\Outline\Collection as OutlineCollection;
-use App\Data\Outline\CollectionGroupMembership;
-use App\Data\Outline\Group;
-use App\Data\Outline\Invite;
-use App\Data\Outline\User;
-use App\Enums\OutlineGroupPermission;
-use App\Enums\OutlinePermission;
-use Illuminate\Support\Collection;
+use App\Models\Group;
 
 interface OutlineService
 {
-    /**
-     * @return Collection<int, User>
-     */
-    public function listUsers(array $filters = []): Collection;
-
-    public function getUser(string $userId): User;
+    public function isConfigured(): bool;
 
     /**
-     * @param  array<int, Invite>  $invites
-     * @return Collection<int, User>
+     * @param  string[]|null  $docsParentIds
+     * @param  string[]|null  $docsRemoveParentIds
      */
-    public function inviteUsers(array $invites, bool $suppressEmail = false): Collection;
+    public function syncGroup(
+        Group $group,
+        ?string $docsGroupId = null,
+        ?array $docsParentIds = null,
+        ?array $docsRemoveParentIds = null,
+        bool $suppressInviteEmail = false,
+        bool &$groupRecreated = false,
+    ): string;
 
     /**
-     * @return Collection<int, Group>
+     * @param  string[]|null  $sharedGroupIds
+     * @param  string[]  $fallbackMemberEmails
      */
-    public function listGroups(array $filters = []): Collection;
-
-    public function getGroup(string $groupId): Group;
-
-    public function createGroup(Group $groupData): Group;
-
-    public function updateGroup(string $groupId, Group $groupData): Group;
-
-    public function deleteGroup(string $groupId): bool;
+    public function deleteGroup(
+        string $docsGroupId,
+        ?array $sharedGroupIds = null,
+        array $fallbackMemberEmails = [],
+    ): void;
 
     /**
-     * @return Collection<int, User>
+     * @param  string[]  $readOnlyGroupIds
      */
-    public function listGroupMembers(string $groupId, array $filters = []): Collection;
-
-    public function addUserToGroup(
-        string $groupId,
-        string $userId,
-        ?OutlineGroupPermission $permission = null,
-    ): bool;
-
-    public function removeUserFromGroup(string $groupId, string $userId): bool;
-
-    /**
-     * @return Collection<int, OutlineCollection>
-     */
-    public function listCollections(array $filters = []): Collection;
-
-    public function getCollection(string $collectionId): OutlineCollection;
-
-    public function createCollection(OutlineCollection $collectionData): OutlineCollection;
-
-    public function updateCollection(string $collectionId, OutlineCollection $collectionData): OutlineCollection;
-
-    public function deleteCollection(string $collectionId): bool;
-
-    /**
-     * @return Collection<int, CollectionGroupMembership>
-     */
-    public function listCollectionGroups(string $collectionId, array $filters = []): Collection;
-
-    /**
-     * @return Collection<int, CollectionGroupMembership>
-     */
-    public function addGroupToCollection(
-        string $collectionId,
-        string $groupId,
-        OutlinePermission $permission,
-    ): Collection;
-
-    public function removeGroupFromCollection(string $collectionId, string $groupId): bool;
+    public function syncCollection(
+        string $name,
+        string $owningGroupId,
+        ?string $docsCollectionId = null,
+        array $readOnlyGroupIds = [],
+        bool &$owningGroupFound = true,
+    ): string;
 }

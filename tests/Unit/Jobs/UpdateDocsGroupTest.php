@@ -258,4 +258,126 @@ class UpdateDocsGroupTest extends TestCase
         $queuedJob->handle(app(OutlineService::class));
         Http::assertNothingSent();
     }
+
+    public function test_updates_user_name_and_viewer_role_on_active_and_stale_members_while_preserving_admins(): void
+    {
+        $docsGroupId = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';
+        $aliceOutlineId = '12121212-1212-1212-1212-121212121212';
+        $adminOutlineId = '13131313-1313-1313-1313-131313131313';
+        $staleMemberOutlineId = '14141414-1414-1414-1414-141414141414';
+
+        $degree = Degree::create(['code' => 'S1', 'name' => 'Sarjana']);
+        $faculty = Faculty::create(['code' => 'FT', 'name' => 'Teknik']);
+        $major = Major::create([
+            'code' => 'PTI',
+            'name' => 'Pendidikan Teknik Informatika',
+            'degree_id' => $degree->id,
+            'faculty_id' => $faculty->id,
+        ]);
+
+        $group = Group::create(['name' => 'Core Team 2026']);
+        CoreTeam::create(['year' => 2026, 'is_active' => true, 'group_id' => $group->id]);
+        GroupIntegration::create([
+            'group_id' => $group->id,
+            'docs_group_id' => $docsGroupId,
+            'docs_group_last_synced_at' => now()->subHour(),
+        ]);
+
+        $alice = User::create([
+            'name' => 'Alice Updated',
+            'username' => 'alice_upd',
+            'email_address' => 'alice@infiniteuny.id',
+            'phone_number' => '+6281111111301',
+            'student_id' => '24520241301',
+            'major_id' => $major->id,
+            'links' => (object) [],
+            'is_member' => true,
+            'is_extraordinary' => false,
+        ]);
+        $admin = User::create([
+            'name' => 'Admin Keep',
+            'username' => 'admin_keep',
+            'email_address' => 'admin@infiniteuny.id',
+            'phone_number' => '+6281111111302',
+            'student_id' => '24520241302',
+            'major_id' => $major->id,
+            'links' => (object) [],
+            'is_member' => true,
+            'is_extraordinary' => false,
+        ]);
+        $group->users()->sync([$alice->id, $admin->id]);
+
+        Http::fake([
+            self::BASE_URL.'/api/groups.update' => Http::response([
+                'data' => ['id' => $docsGroupId, 'name' => 'Core Team 2026'],
+            ]),
+            self::BASE_URL.'/api/users.list' => Http::response([
+                'data' => [
+                    [
+                        'id' => $aliceOutlineId,
+                        'name' => 'Alice Old',
+                        'email' => 'alice@infiniteuny.id',
+                        'role' => 'member',
+                        'isSuspended' => false,
+                    ],
+                    [
+                        'id' => $adminOutlineId,
+                        'name' => 'Admin Keep',
+                        'email' => 'admin@infiniteuny.id',
+                        'role' => 'admin',
+                        'isSuspended' => false,
+                    ],
+                ],
+            ]),
+            self::BASE_URL.'/api/users.update' => Http::response([
+                'data' => [
+                    'id' => $aliceOutlineId,
+                    'name' => 'Alice Updated',
+                    'email' => 'alice@infiniteuny.id',
+                    'role' => 'member',
+                    'isSuspended' => false,
+                ],
+            ]),
+            self::BASE_URL.'/api/users.update_role' => function (Request $request) use ($aliceOutlineId) {
+                if ($request['id'] === $aliceOutlineId) {
+                    return Http::response([
+                        'ok' => false,
+                        'error' => 'validation_error',
+                        'message' => 'User is already in that role',
+                    ], 400);
+                }
+
+                return Http::response([
+                    'data' => [
+                        'id' => $request['id'],
+                        'name' => 'Stale Former Editor',
+                        'email' => 'stale@infiniteuny.id',
+                        'role' => 'viewer',
+                        'isSuspended' => false,
+                    ],
+                ]);
+            },
+            self::BASE_URL.'/api/groups.memberships' => Http::response([
+                'data' => [
+                    'users' => [
+                        ['id' => $aliceOutlineId, 'name' => 'Alice Old', 'role' => 'member', 'isSuspended' => false],
+                        ['id' => $adminOutlineId, 'name' => 'Admin Keep', 'role' => 'admin', 'isSuspended' => false],
+                        ['id' => $staleMemberOutlineId, 'name' => 'Stale Former Editor', 'role' => 'member', 'isSuspended' => false],
+                    ],
+                ],
+            ]),
+            self::BASE_URL.'/api/groups.remove_user' => Http::response(['data' => ['groups' => []]]),
+        ]);
+
+        (new UpdateDocsGroup($group))->handle(app(OutlineService::class));
+
+        Http::assertSent(fn (Request $r) => $r->url() === self::BASE_URL.'/api/users.update'
+            && $r->data() === ['id' => $aliceOutlineId, 'name' => 'Alice Updated']);
+        Http::assertSent(fn (Request $r) => $r->url() === self::BASE_URL.'/api/users.update_role'
+            && $r->data() === ['id' => $aliceOutlineId, 'role' => 'viewer']);
+        Http::assertSent(fn (Request $r) => $r->url() === self::BASE_URL.'/api/users.update_role'
+            && $r->data() === ['id' => $staleMemberOutlineId, 'role' => 'viewer']);
+        Http::assertNotSent(fn (Request $r) => $r->url() === self::BASE_URL.'/api/users.update_role'
+            && $r['id'] === $adminOutlineId);
+    }
 }

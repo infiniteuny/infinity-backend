@@ -76,7 +76,7 @@ class CreateDocsGroupTest extends TestCase
                         'id' => $bobOutlineId,
                         'name' => 'Bob',
                         'email' => 'bob@infiniteuny.id',
-                        'role' => 'member',
+                        'role' => 'viewer',
                     ]],
                 ],
             ]),
@@ -191,12 +191,129 @@ class CreateDocsGroupTest extends TestCase
         Http::assertNotSent(fn (Request $r) => $r->url() === self::BASE_URL.'/api/groups.add_user'
             && $r['id'] === $adoptedGroupId
             && $r['userId'] === $bobOutlineId);
+        Http::assertSent(fn (Request $r) => $r->url() === self::BASE_URL.'/api/users.invite'
+            && $r['invites'][0]['email'] === 'bob@infiniteuny.id'
+            && $r['invites'][0]['role'] === 'viewer');
 
         Bus::assertDispatched(
             CreateDocsCollection::class,
             fn (CreateDocsCollection $job) => $job->group->is($group2025)
                 && $job->collectionName === 'Core Team 2025',
         );
+    }
+
+    public function test_reconciles_existing_outline_user_name_and_viewer_role_while_preserving_admins_and_suspended_users(): void
+    {
+        $docsGroupId = '33333333-3333-3333-3333-333333333333';
+        $memberOutlineId = '66666666-6666-6666-6666-666666666661';
+        $adminOutlineId = '66666666-6666-6666-6666-666666666662';
+        $suspendedOutlineId = '66666666-6666-6666-6666-666666666663';
+
+        $degree = Degree::create(['code' => 'S1', 'name' => 'Sarjana']);
+        $faculty = Faculty::create(['code' => 'FT', 'name' => 'Teknik']);
+        $major = Major::create([
+            'code' => 'PTI',
+            'name' => 'Pendidikan Teknik Informatika',
+            'degree_id' => $degree->id,
+            'faculty_id' => $faculty->id,
+        ]);
+
+        $memberUser = User::create([
+            'name' => 'Member Renamed',
+            'username' => 'memberuser',
+            'email_address' => 'member@infiniteuny.id',
+            'phone_number' => '+6281111111201',
+            'student_id' => '24520241201',
+            'major_id' => $major->id,
+            'links' => (object) [],
+            'is_member' => true,
+            'is_extraordinary' => false,
+        ]);
+        $adminUser = User::create([
+            'name' => 'Workspace Admin',
+            'username' => 'adminuser',
+            'email_address' => 'admin@infiniteuny.id',
+            'phone_number' => '+6281111111202',
+            'student_id' => '24520241202',
+            'major_id' => $major->id,
+            'links' => (object) [],
+            'is_member' => true,
+            'is_extraordinary' => false,
+        ]);
+        $suspendedUser = User::create([
+            'name' => 'Suspended Member',
+            'username' => 'suspendeduser',
+            'email_address' => 'suspended@infiniteuny.id',
+            'phone_number' => '+6281111111203',
+            'student_id' => '24520241203',
+            'major_id' => $major->id,
+            'links' => (object) [],
+            'is_member' => true,
+            'is_extraordinary' => false,
+        ]);
+
+        $group = Group::create(['name' => 'Core Team Roles', 'is_managed' => true]);
+        $group->users()->sync([$memberUser->id, $adminUser->id, $suspendedUser->id]);
+
+        Http::fake([
+            self::BASE_URL.'/api/groups.list' => Http::response([
+                'data' => ['groups' => [['id' => $docsGroupId, 'name' => 'Core Team Roles']]],
+            ]),
+            self::BASE_URL.'/api/users.list' => Http::response([
+                'data' => [
+                    [
+                        'id' => $memberOutlineId,
+                        'name' => 'Old Member Name',
+                        'email' => 'member@infiniteuny.id',
+                        'role' => 'member',
+                        'isSuspended' => false,
+                    ],
+                    [
+                        'id' => $adminOutlineId,
+                        'name' => 'Workspace Admin',
+                        'email' => 'admin@infiniteuny.id',
+                        'role' => 'admin',
+                        'isSuspended' => false,
+                    ],
+                    [
+                        'id' => $suspendedOutlineId,
+                        'name' => 'Suspended Member',
+                        'email' => 'suspended@infiniteuny.id',
+                        'role' => 'member',
+                        'isSuspended' => true,
+                    ],
+                ],
+            ]),
+            self::BASE_URL.'/api/users.update' => Http::response([
+                'data' => [
+                    'id' => $memberOutlineId,
+                    'name' => 'Member Renamed',
+                    'email' => 'member@infiniteuny.id',
+                    'role' => 'member',
+                    'isSuspended' => false,
+                ],
+            ]),
+            self::BASE_URL.'/api/users.update_role' => Http::response([
+                'data' => [
+                    'id' => $memberOutlineId,
+                    'name' => 'Member Renamed',
+                    'email' => 'member@infiniteuny.id',
+                    'role' => 'viewer',
+                    'isSuspended' => false,
+                ],
+            ]),
+            self::BASE_URL.'/api/groups.memberships' => Http::response(['data' => ['users' => []]]),
+            self::BASE_URL.'/api/groups.add_user' => Http::response(['data' => ['groups' => []]]),
+        ]);
+
+        (new CreateDocsGroup($group))->handle(app(OutlineService::class));
+
+        Http::assertSent(fn (Request $r) => $r->url() === self::BASE_URL.'/api/users.update'
+            && $r->data() === ['id' => $memberOutlineId, 'name' => 'Member Renamed']);
+        Http::assertSent(fn (Request $r) => $r->url() === self::BASE_URL.'/api/users.update_role'
+            && $r->data() === ['id' => $memberOutlineId, 'role' => 'viewer']);
+        Http::assertNotSent(fn (Request $r) => $r->url() === self::BASE_URL.'/api/users.update_role'
+            && in_array($r['id'], [$adminOutlineId, $suspendedOutlineId], true));
     }
 
     public function test_exits_early_when_group_deleted_post_lock_or_outline_unconfigured(): void

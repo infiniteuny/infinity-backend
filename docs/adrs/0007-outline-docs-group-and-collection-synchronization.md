@@ -34,12 +34,13 @@ Implementing this against Outline's API differs structurally from Authentik sync
     - Conversely, if `CreateDocsCollection` or `UpdateDocsCollection` receives HTTP `404` when granting `docs_group_id` access to the collection, it resets `docs_group_id = null` and `docs_group_last_synced_at = null` (and `docs_collection_last_synced_at = null`) so the next group sync cycle recreates the missing group before collection sync retries.
     - If `UpdateDocsCollection` receives HTTP `404` on `collections.update`, it re-finds or recreates the collection by exact name and updates `docs_collection_id`.
 
-### 2. Email-Normalized User Resolution & Auto-Invitation
+### 2. Email-Normalized User Resolution, Auto-Invitation & Base `viewer` Role Reconciliation
 
 - Infinity does **not** persist an Outline user ID column on `users`. Instead, `CreateDocsGroup` and `UpdateDocsGroup` resolve local `Group` users carrying valid email addresses against Outline dynamically by normalized (`strtolower(trim(...))`) email:
     1. **Batch lookup:** Query `POST /api/users.list` with `emails` in chunks of `100` (`filter: "all"`, matching active, invited, and suspended accounts).
-    2. **Batch auto-invite:** Any local user not yet present in Outline is invited in batches of `20` via `POST /api/users.invite` (`role: "member"`, optional `suppressInviteEmail`).
+    2. **Batch auto-invite (`viewer` base role):** Any local user not yet present in Outline is invited in batches of `20` via `POST /api/users.invite` with **`role: "viewer"`** (`OutlineUserRole::VIEWER`, optional `suppressInviteEmail`).
     3. **Fallback verification:** If an invited email is not returned in `users.invite` (e.g., race or pre-existing state), a single-email `users.list` lookup resolves it or throws a `RuntimeException` so the job retries rather than silently dropping a member.
+    4. **Profile & base-role reconciliation (`base user always viewer`):** Every synced Outline user has their display `name` reconciled (`POST /api/users.update` when drifted) and their workspace base `role` reconciled to **`"viewer"`** (`POST /api/users.update_role` whenever `role` is neither `"viewer"` nor `"admin"` and the account is not suspended; stale removed cohort members with legacy `"member"` roles are also normalized to `"viewer"`). Existing workspace `"admin"` accounts are preserved, and higher collection access (such as **Editor** / `read_write`) is granted **exclusively via Outline group membership**, never by elevating the base user role to `"member"`.
 
 ### 3. Cohort, `"Core Team"`, and `"Ex Core Team"` Group Assignment
 
@@ -76,7 +77,7 @@ Each `CoreTeam` cohort receives a dedicated Outline Collection named `Core Team 
 
 ### 5. Scheduled Watermark Orchestration
 
-- Outline synchronization runs asynchronously on the hourly schedule (`SyncCoreTeamDocsGroups`, `SyncXCoreTeamDocsGroups`, `SyncCoreTeamDocsCollections`), comparing `docs_group_last_synced_at` and `docs_collection_last_synced_at` against **both** `groups.updated_at` and `core_teams.updated_at` (`null` → `CreateDocs*`, `< updated_at` → `UpdateDocs*`).
+- Outline synchronization runs asynchronously on the hourly schedule (`SyncCoreTeamDocsGroups`, `SyncXCoreTeamDocsGroups`, `SyncCoreTeamDocsCollections`), comparing `docs_group_last_synced_at` against `groups.updated_at`, `core_teams.updated_at`, the corresponding local `"Core Team"` / `"Ex Core Team"` group's `updated_at` (for multi-cohort handover transitions), and `max(users.updated_at)` of the group's members via a single grouped fallback query (while `docs_collection_last_synced_at` is compared against `groups.updated_at` and `core_teams.updated_at`; `null` → `CreateDocs*`, `< updated_at` → `UpdateDocs*`). `UserController::update()` also touches the user's groups whenever `name` or `email_address` changes.
 
 ## Consequences
 
@@ -87,5 +88,5 @@ Each `CoreTeam` cohort receives a dedicated Outline Collection named `Core Team 
 - **Invariants to Maintain:**
     - **Pipeline ordering:** `SyncCoreTeamMembersGroup` must update local `Group('Core Team {year}')` memberships before `Sync*CoreTeamDocsGroups` runs, and `Create/UpdateDocsGroup` must populate `docs_group_id` before `SyncCoreTeamDocsCollections` dispatches collection jobs.
     - **Safe membership pagination on removal:** Diffing `groups.memberships` must collect stale member IDs cleanly without skipping entries due to offset shifts during in-loop deletions.
-    - **Collection permission precedence & retention:** Syncing collection groups must never overwrite `integration.docs_group_id`'s `read_write` grant with `read` (if `docs_group_id` overlaps `$readOnlyGroupIds`), must not prune other groups already assigned to the collection, and cohort deletion flows must never invoke `OutlineService::deleteCollection()`.
+    - **Collection permission precedence & retention:** Syncing collection groups must never overwrite `integration.docs_group_id`'s `read_write` grant with `read` (if `docs_group_id` overlaps `$readOnlyGroupIds`), must not prune other groups already assigned to the collection, and `OutlineService` must never expose or invoke `collections.delete` on cohort deletion flows.
     - **Distinct, bounded job locks:** Group jobs (`Create/UpdateDocsGroup`) and collection jobs (`Create/UpdateDocsCollection`) must use distinct uniqueness/overlap lock keys with bounded lock expiration so group sync and collection sync cannot block or drop one another.

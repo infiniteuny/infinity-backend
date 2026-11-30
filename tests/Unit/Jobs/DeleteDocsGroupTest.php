@@ -94,9 +94,9 @@ class DeleteDocsGroupTest extends TestCase
             ) {
                 $users = match ($request['id']) {
                     $docsGroupId => [
-                        ['id' => $soleOutlineId, 'name' => 'Sole', 'email' => 'sole@infiniteuny.id'],
-                        ['id' => $activeMultiOutlineId, 'name' => 'Active', 'email' => 'active@infiniteuny.id'],
-                        ['id' => $inactiveMultiOutlineId, 'name' => 'Inactive', 'email' => 'inactive@infiniteuny.id'],
+                        ['id' => $soleOutlineId, 'name' => 'Sole', 'email' => 'sole@infiniteuny.id', 'role' => 'member', 'isSuspended' => false],
+                        ['id' => $activeMultiOutlineId, 'name' => 'Active', 'email' => 'active@infiniteuny.id', 'role' => 'admin', 'isSuspended' => false],
+                        ['id' => $inactiveMultiOutlineId, 'name' => 'Inactive', 'email' => 'inactive@infiniteuny.id', 'role' => 'viewer', 'isSuspended' => false],
                     ],
                     self::CORE_TEAM_GROUP_ID => [
                         ['id' => $activeMultiOutlineId, 'name' => 'Active', 'email' => 'active@infiniteuny.id'],
@@ -120,6 +120,15 @@ class DeleteDocsGroupTest extends TestCase
 
                 return Http::response(['data' => []]);
             },
+            self::BASE_URL.'/api/users.update_role' => Http::response([
+                'data' => [
+                    'id' => $soleOutlineId,
+                    'name' => 'Sole',
+                    'email' => 'sole@infiniteuny.id',
+                    'role' => 'viewer',
+                    'isSuspended' => false,
+                ],
+            ]),
             self::BASE_URL.'/api/groups.delete' => Http::response(['success' => true]),
             self::BASE_URL.'/api/collections.delete' => function () use (&$deletedCollectionCalled) {
                 $deletedCollectionCalled = true;
@@ -145,6 +154,10 @@ class DeleteDocsGroupTest extends TestCase
         $this->assertFalse($deletedCollectionCalled);
         $this->assertSame([[self::EX_CORE_TEAM_GROUP_ID, $inactiveMultiOutlineId]], $addedToShared);
         $this->assertCount(2, $removedFromShared);
+        Http::assertSent(fn (Request $r) => $r->url() === self::BASE_URL.'/api/users.update_role'
+            && $r->data() === ['id' => $soleOutlineId, 'role' => 'viewer']);
+        Http::assertNotSent(fn (Request $r) => $r->url() === self::BASE_URL.'/api/users.update_role'
+            && in_array($r['id'], [$activeMultiOutlineId, $inactiveMultiOutlineId], true));
     }
 
     private function makeUser(string $name, string $email): User

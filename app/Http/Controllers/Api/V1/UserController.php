@@ -275,17 +275,22 @@ class UserController extends Controller
             $data['links'] = (object) ($data['links'] ?? []);
         }
 
+        $oldName = $user->name;
         $oldEmail = $user->email_address;
         $wasMember = (bool) $user->is_member;
 
-        DB::transaction(function () use ($user, $data, $oldEmail, $wasMember) {
+        DB::transaction(function () use ($user, $data, $oldName, $oldEmail, $wasMember) {
             $user->update($data);
 
-            if ($oldEmail !== $user->email_address) {
-                $groupIds = $user->groups()->pluck('groups.id')->all();
-                if ($groupIds !== []) {
-                    Group::whereIn('id', $groupIds)->update(['updated_at' => now()]);
-                }
+            if ($oldName !== $user->name || $oldEmail !== $user->email_address) {
+                $userGroupsTable = config('permission.table_names.model_has_roles', 'user_groups');
+                $pivotRoleKey = config('permission.column_names.role_pivot_key') ?: 'group_id';
+                $pivotUserKey = config('permission.column_names.model_morph_key', 'user_id');
+
+                Group::whereIn(
+                    'id',
+                    DB::table($userGroupsTable)->where($pivotUserKey, $user->id)->select($pivotRoleKey),
+                )->update(['updated_at' => now()]);
             }
 
             if ($wasMember && ! $user->is_member) {
