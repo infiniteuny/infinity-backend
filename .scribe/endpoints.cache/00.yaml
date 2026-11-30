@@ -66,7 +66,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"achievement_leaderboard_years":[1971,1988],"meta":{"per_page":10,"prev_cursor":null,"next_cursor":null}}}'
+        content: '{"status":"success","data":{"achievement_leaderboard_years":[2009,2010],"meta":{"per_page":10,"prev_cursor":null,"next_cursor":null}}}'
         headers: []
         description: ''
     responseFields: []
@@ -227,7 +227,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"achievement_leaderboards":[{"id":"a4855dc5-0acb-33c3-b921-f4291f719ca0","user_id":"21c4122b-d554-3723-966c-6d723ea5293f","year":2024,"total_points":7516,"created_at":"1996-05-25T22:30:23+00:00","updated_at":"2019-12-24T01:51:31+00:00"},{"id":"1f5f3396-ae02-35de-8a96-3a1f05669df3","user_id":"54df41cd-f321-3c8c-bee8-8f345f900166","year":1999,"total_points":57596,"created_at":"2023-10-24T10:23:38+00:00","updated_at":"1973-04-07T15:02:28+00:00"}],"meta":{"per_page":10,"prev_cursor":null,"next_cursor":null}}}'
+        content: '{"status":"success","data":{"achievement_leaderboards":[{"id":"a4855dc5-0acb-33c3-b921-f4291f719ca0","user_id":"21c4122b-d554-3723-966c-6d723ea5293f","year":2024,"total_points":7516,"created_at":"1996-05-24T21:05:19+00:00","updated_at":"2019-12-23T00:26:27+00:00"},{"id":"1f5f3396-ae02-35de-8a96-3a1f05669df3","user_id":"54df41cd-f321-3c8c-bee8-8f345f900166","year":1999,"total_points":57596,"created_at":"2023-10-23T08:58:34+00:00","updated_at":"1973-04-06T13:37:24+00:00"}],"meta":{"per_page":10,"prev_cursor":null,"next_cursor":null}}}'
         headers: []
         description: ''
     responseFields: []

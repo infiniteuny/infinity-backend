@@ -143,7 +143,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"community_groups":[{"id":"52588106-c7d5-3cb5-a50e-672dcd656368","name":"Rem Est","priority":64,"description":"Molestiae sunt suscipit doloribus fugiat ut aut. Et error neque recusandae et. Dolorem et ut dicta.","logo":"https:\/\/api.infiniteuny.id\/infinity\/static\/community-groups\/logos\/some-logo-id.jpg","is_active":false,"created_at":"1977-12-12T18:05:40+00:00","updated_at":"1999-05-05T08:51:38+00:00"},{"id":"338aa13c-ee9b-3c59-9dad-eeca56f85ba2","name":"Eaque Neque","priority":35,"description":"Accusantium odit ut perspiciatis. Dolorem aut quis ut dolores omnis. Earum consequatur asperiores est vel id aut officiis eos.","logo":"https:\/\/api.infiniteuny.id\/infinity\/static\/community-groups\/logos\/some-logo-id.jpg","is_active":true,"created_at":"1991-05-11T18:15:47+00:00","updated_at":"1996-05-08T20:05:47+00:00"}],"meta":{"per_page":10,"prev_cursor":null,"next_cursor":null}}}'
+        content: '{"status":"success","data":{"community_groups":[{"id":"52588106-c7d5-3cb5-a50e-672dcd656368","name":"Rem Est","priority":64,"description":"Molestiae sunt suscipit doloribus fugiat ut aut. Et error neque recusandae et. Dolorem et ut dicta.","logo":"https:\/\/api.infiniteuny.id\/infinity\/static\/community-groups\/logos\/some-logo-id.jpg","is_active":false,"created_at":"1977-12-11T16:40:35+00:00","updated_at":"1999-05-04T07:26:33+00:00"},{"id":"338aa13c-ee9b-3c59-9dad-eeca56f85ba2","name":"Eaque Neque","priority":35,"description":"Accusantium odit ut perspiciatis. Dolorem aut quis ut dolores omnis. Earum consequatur asperiores est vel id aut officiis eos.","logo":"https:\/\/api.infiniteuny.id\/infinity\/static\/community-groups\/logos\/some-logo-id.jpg","is_active":true,"created_at":"1991-05-11T18:15:47+00:00","updated_at":"1996-05-08T20:05:47+00:00"}],"meta":{"per_page":10,"prev_cursor":null,"next_cursor":null}}}'
         headers: []
         description: ''
     responseFields: []
@@ -203,7 +203,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"community_group":{"id":"a4855dc5-0acb-33c3-b921-f4291f719ca0","name":"Animi Quos","priority":108,"description":"Sunt nihil accusantium harum mollitia. Deserunt aut ab provident perspiciatis quo omnis nostrum. Adipisci quidem nostrum qui commodi incidunt iure.","logo":"https:\/\/api.infiniteuny.id\/infinity\/static\/community-groups\/logos\/some-logo-id.jpg","is_active":false,"created_at":"1986-05-02T03:56:38+00:00","updated_at":"2020-06-08T16:17:09+00:00"}}}'
+        content: '{"status":"success","data":{"community_group":{"id":"a4855dc5-0acb-33c3-b921-f4291f719ca0","name":"Animi Quos","priority":108,"description":"Sunt nihil accusantium harum mollitia. Deserunt aut ab provident perspiciatis quo omnis nostrum. Adipisci quidem nostrum qui commodi incidunt iure.","logo":"https:\/\/api.infiniteuny.id\/infinity\/static\/community-groups\/logos\/some-logo-id.jpg","is_active":false,"created_at":"1986-05-01T02:31:33+00:00","updated_at":"2020-06-07T14:52:04+00:00"}}}'
         headers: []
         description: ''
     responseFields: []
@@ -301,7 +301,7 @@ endpoints:
       -
         custom: []
         status: 201
-        content: '{"status":"success","data":{"community_group":{"id":"21c4122b-d554-3723-966c-6d723ea5293f","name":"Aut Ab","priority":36,"description":"Omnis nostrum aut adipisci quidem nostrum qui commodi. Iure odit et et modi ipsum nostrum omnis. Et consequatur aut dolores enim.","logo":"https:\/\/api.infiniteuny.id\/infinity\/static\/community-groups\/logos\/some-logo-id.jpg","is_active":true,"created_at":"2008-12-09T16:38:03+00:00","updated_at":"1976-01-18T11:57:11+00:00"}}}'
+        content: '{"status":"success","data":{"community_group":{"id":"21c4122b-d554-3723-966c-6d723ea5293f","name":"Aut Ab","priority":36,"description":"Omnis nostrum aut adipisci quidem nostrum qui commodi. Iure odit et et modi ipsum nostrum omnis. Et consequatur aut dolores enim.","logo":"https:\/\/api.infiniteuny.id\/infinity\/static\/community-groups\/logos\/some-logo-id.jpg","is_active":true,"created_at":"2008-12-08T15:12:58+00:00","updated_at":"1976-01-17T10:32:06+00:00"}}}'
         headers: []
         description: ''
     responseFields: []
@@ -338,14 +338,14 @@ endpoints:
         name: id
         description: 'The ID of the community group.'
         required: true
-        example: architecto
+        example: asperiores
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      id: architecto
+      id: asperiores
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
@@ -468,7 +468,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"community_group":{"id":"bfc53181-d647-36b2-9080-f9c2b76006f4","name":"Quidem Nostrum","priority":31,"description":"Iure odit et et modi ipsum nostrum omnis. Et consequatur aut dolores enim. Facere tempora ex voluptatem laboriosam. Quis adipisci molestias fugit deleniti distinctio eum.","logo":"https:\/\/api.infiniteuny.id\/infinity\/static\/community-groups\/logos\/some-logo-id.jpg","is_active":false,"created_at":"2001-01-31T23:32:23+00:00","updated_at":"1976-06-15T13:59:48+00:00"}}}'
+        content: '{"status":"success","data":{"community_group":{"id":"bfc53181-d647-36b2-9080-f9c2b76006f4","name":"Quidem Nostrum","priority":31,"description":"Iure odit et et modi ipsum nostrum omnis. Et consequatur aut dolores enim. Facere tempora ex voluptatem laboriosam. Quis adipisci molestias fugit deleniti distinctio eum.","logo":"https:\/\/api.infiniteuny.id\/infinity\/static\/community-groups\/logos\/some-logo-id.jpg","is_active":false,"created_at":"2001-01-30T22:07:18+00:00","updated_at":"1976-06-15T13:59:48+00:00"}}}'
         headers: []
         description: ''
     responseFields: []

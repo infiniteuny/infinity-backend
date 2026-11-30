@@ -192,7 +192,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"persona":{"id":"a4855dc5-0acb-33c3-b921-f4291f719ca0","name":"Velit Et","priority":65,"description":"Accusantium harum mollitia modi deserunt aut ab. Perspiciatis quo omnis nostrum aut adipisci quidem nostrum qui. Incidunt iure odit et et modi ipsum.","logo":"https:\/\/api.infiniteuny.id\/infinity\/static\/personas\/logos\/some-logo-id.jpg","created_at":"2024-01-23T01:08:03+00:00","updated_at":"1986-05-02T03:56:38+00:00"}}}'
+        content: '{"status":"success","data":{"persona":{"id":"a4855dc5-0acb-33c3-b921-f4291f719ca0","name":"Velit Et","priority":65,"description":"Accusantium harum mollitia modi deserunt aut ab. Perspiciatis quo omnis nostrum aut adipisci quidem nostrum qui. Incidunt iure odit et et modi ipsum.","logo":"https:\/\/api.infiniteuny.id\/infinity\/static\/personas\/logos\/some-logo-id.jpg","created_at":"2024-01-23T01:08:03+00:00","updated_at":"1986-05-01T02:31:33+00:00"}}}'
         headers: []
         description: ''
     responseFields: []
@@ -278,7 +278,7 @@ endpoints:
       -
         custom: []
         status: 201
-        content: '{"status":"success","data":{"persona":{"id":"21c4122b-d554-3723-966c-6d723ea5293f","name":"Nostrum Qui","priority":114,"description":"Odit et et modi. Nostrum omnis autem et consequatur aut. Enim non facere tempora ex voluptatem laboriosam praesentium. Adipisci molestias fugit deleniti distinctio eum doloremque id.","logo":"https:\/\/api.infiniteuny.id\/infinity\/static\/personas\/logos\/some-logo-id.jpg","created_at":"1994-01-07T15:33:53+00:00","updated_at":"1985-09-03T16:23:01+00:00"}}}'
+        content: '{"status":"success","data":{"persona":{"id":"21c4122b-d554-3723-966c-6d723ea5293f","name":"Adipisci Quidem","priority":76,"description":"Incidunt iure odit et et modi ipsum. Omnis autem et consequatur.","logo":"https:\/\/api.infiniteuny.id\/infinity\/static\/personas\/logos\/some-logo-id.jpg","created_at":"1987-09-08T19:16:30+00:00","updated_at":"2008-12-08T15:12:58+00:00"}}}'
         headers: []
         description: ''
     responseFields: []
@@ -380,7 +380,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"persona":{"id":"21c4122b-d554-3723-966c-6d723ea5293f","name":"Commodi Incidunt","priority":121,"description":"Et modi ipsum nostrum omnis autem et consequatur. Dolores enim non facere tempora. Voluptatem laboriosam praesentium quis adipisci.","logo":"https:\/\/api.infiniteuny.id\/infinity\/static\/personas\/logos\/some-logo-id.jpg","created_at":"2006-11-23T18:43:31+00:00","updated_at":"1976-06-12T01:02:48+00:00"}}}'
+        content: '{"status":"success","data":{"persona":{"id":"21c4122b-d554-3723-966c-6d723ea5293f","name":"Nostrum Qui","priority":114,"description":"Odit et et modi. Nostrum omnis autem et consequatur aut. Enim non facere tempora ex voluptatem laboriosam praesentium. Adipisci molestias fugit deleniti distinctio eum doloremque id.","logo":"https:\/\/api.infiniteuny.id\/infinity\/static\/personas\/logos\/some-logo-id.jpg","created_at":"1994-01-06T14:08:48+00:00","updated_at":"1985-09-02T14:57:56+00:00"}}}'
         headers: []
         description: ''
     responseFields: []

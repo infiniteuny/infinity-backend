@@ -231,7 +231,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"achievements":[{"id":"e62a654f-7f50-32ab-b7c9-fdf4cfb984d7","team_id":"2de92c2c-e66c-332a-a62d-5f833b5cd2e7","competition_instance_id":"ac745676-3875-396a-862b-64d1f7de23c1","competition_scale_id":"b0977c9c-24d0-3c1f-8361-02f0f3866d3e","competition_time_range_id":"2731ed2f-2aef-31fb-b6c5-1d11e6c92d54","competition_output_id":"a5ae3639-233b-3e7c-98e6-cb58c8cf1317","competition_rank_id":"bc01a913-c0e4-3323-b8c2-1dd2dc0f8023","competition_branch":"Recusandae","competition_start_date":"2020-04-23T00:00:00+00:00","competition_end_date":"2020-05-03T00:00:00+00:00","description":"Explicabo accusamus magni qui iste molestias praesentium. Minima commodi at quis officiis consectetur numquam ad. Voluptatibus qui voluptatem nihil facilis unde et.","image":"https:\/\/api.infiniteuny.id\/infinity\/static\/private\/achievements\/images\/some-image-id.jpg?expires=1795958740&signature=2235b6db9e5e5b0de66f4ec60f88358e4c538507f6c77834622b4533ea01f437","status":"ACCEPTED","created_at":"1971-12-26T01:20:46+00:00","updated_at":"2005-02-26T01:17:58+00:00","point":0},{"id":"d7a4b5a6-768f-340a-9b11-2b5832ceb9f1","team_id":"ec8ef253-cca9-383b-90e8-b1dc60e56a0f","competition_instance_id":"8e147706-aaf3-3138-8231-abd24a9de11b","competition_scale_id":"269a8d26-39f8-30dc-8116-1e706ec0bec0","competition_time_range_id":"95213bcc-128c-383e-99d4-2ddc9fe045e5","competition_output_id":"e4caf357-45d6-3eac-a571-591f2acf1477","competition_rank_id":"5dcac0dd-1288-36ad-98eb-9ad3e2b5e665","competition_branch":"Incidunt","competition_start_date":"2002-03-08T00:00:00+00:00","competition_end_date":"2002-03-09T00:00:00+00:00","description":"Qui et qui distinctio molestiae est ratione aut maiores. Excepturi incidunt quidem id blanditiis voluptatem. Dolore eius quod illo.","image":"https:\/\/api.infiniteuny.id\/infinity\/static\/private\/achievements\/images\/some-image-id.jpg?expires=1795958740&signature=2235b6db9e5e5b0de66f4ec60f88358e4c538507f6c77834622b4533ea01f437","status":"ACCEPTED","created_at":"1982-07-22T18:00:56+00:00","updated_at":"2026-10-03T06:23:26+00:00","point":0}],"meta":{"per_page":10,"prev_cursor":null,"next_cursor":null}}}'
+        content: '{"status":"success","data":{"achievements":[{"id":"286c4a88-ab82-3f20-850d-9c81b3fc21ec","team_id":"965ffb68-d1b9-3deb-b934-21c7b2774e84","competition_instance_id":"7ca85099-aaa7-3abe-8d52-c77ab601f9a5","competition_scale_id":"3c58b840-5a80-3ea9-b5d5-5b0f7d694bf3","competition_time_range_id":"ea89f534-cdd0-3668-b48b-e2eee788068d","competition_output_id":"48c16c68-ae21-303d-a70f-92386cad3c65","competition_rank_id":"8a06f1cf-662e-32dd-be0a-8a7823fa9583","competition_branch":"Nostrum","competition_start_date":"2012-06-04T00:00:00+00:00","competition_end_date":"2012-06-13T00:00:00+00:00","description":"Dolores omnis vitae reprehenderit nihil accusamus et non. Aut qui et repellat quo quas. Quis et in enim consequatur rem.","image":"https:\/\/api.infiniteuny.id\/infinity\/static\/private\/achievements\/images\/some-image-id.jpg?expires=1796050244&signature=d4a3d46ef3768e77d354a68f2658210e25df971e091bfa0d2fb57fbd1355f49c","status":"REJECTED","created_at":"1971-05-16T15:39:51+00:00","updated_at":"1982-07-03T13:12:14+00:00","point":0},{"id":"a1e6b997-37ab-3021-96e0-810cd49bfef4","team_id":"b9eb15d4-5fc2-36d9-ad2f-962381a3cb24","competition_instance_id":"c0f2fa82-fa33-3521-9bd2-1957a7482295","competition_scale_id":"3a6578c2-10b5-3e4d-b80d-9479f62d49e3","competition_time_range_id":"64c1606b-37bd-3fac-b8bb-a5a2d9c6c9c5","competition_output_id":"c67e84f2-22f9-34b1-8ace-3d126d4db0a7","competition_rank_id":"0119e2e9-1980-3c64-a7de-45dc17747b11","competition_branch":"Itaque","competition_start_date":"2016-08-15T00:00:00+00:00","competition_end_date":"2016-09-12T00:00:00+00:00","description":"Quia laudantium incidunt sapiente dolorum saepe. Aut quia amet ut non. Deserunt sit voluptatum eos et saepe animi tempore. Soluta dolore vero nesciunt amet sit nesciunt.","image":"https:\/\/api.infiniteuny.id\/infinity\/static\/private\/achievements\/images\/some-image-id.jpg?expires=1796050244&signature=d4a3d46ef3768e77d354a68f2658210e25df971e091bfa0d2fb57fbd1355f49c","status":"PENDING","created_at":"1986-03-10T22:42:11+00:00","updated_at":"2006-12-12T16:48:11+00:00","point":0}],"meta":{"per_page":10,"prev_cursor":null,"next_cursor":null}}}'
         headers: []
         description: ''
     responseFields: []
@@ -302,7 +302,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"achievement":{"id":"a4855dc5-0acb-33c3-b921-f4291f719ca0","team_id":"9e13baad-9e20-392f-94ab-6047f7ff6a83","competition_instance_id":"b7cc4c38-7f48-3d03-a829-cebec701f29a","competition_scale_id":"7e0e0903-ee92-3580-80fb-22364ddb1e62","competition_time_range_id":"592da9fc-9d28-3754-8318-645def835d48","competition_output_id":"c8e3c808-031a-3d7a-936d-05edc1d0bda0","competition_rank_id":"afaa9698-0ca4-3c81-9757-edc460b03781","competition_branch":"Animi","competition_start_date":"1972-08-31T00:00:00+00:00","competition_end_date":"1972-09-04T00:00:00+00:00","description":"Fugiat sunt nihil accusantium harum mollitia. Deserunt aut ab provident perspiciatis quo omnis nostrum. Adipisci quidem nostrum qui commodi incidunt iure.","image":"https:\/\/api.infiniteuny.id\/infinity\/static\/private\/achievements\/images\/some-image-id.jpg?expires=1795958740&signature=2235b6db9e5e5b0de66f4ec60f88358e4c538507f6c77834622b4533ea01f437","status":"PENDING","created_at":"1986-05-02T03:56:38+00:00","updated_at":"2020-06-08T16:17:09+00:00","point":0}}}'
+        content: '{"status":"success","data":{"achievement":{"id":"a4855dc5-0acb-33c3-b921-f4291f719ca0","team_id":"9e13baad-9e20-392f-94ab-6047f7ff6a83","competition_instance_id":"b7cc4c38-7f48-3d03-a829-cebec701f29a","competition_scale_id":"7e0e0903-ee92-3580-80fb-22364ddb1e62","competition_time_range_id":"592da9fc-9d28-3754-8318-645def835d48","competition_output_id":"c8e3c808-031a-3d7a-936d-05edc1d0bda0","competition_rank_id":"afaa9698-0ca4-3c81-9757-edc460b03781","competition_branch":"Animi","competition_start_date":"1972-08-30T00:00:00+00:00","competition_end_date":"1972-09-03T00:00:00+00:00","description":"Fugiat sunt nihil accusantium harum mollitia. Deserunt aut ab provident perspiciatis quo omnis nostrum. Adipisci quidem nostrum qui commodi incidunt iure.","image":"https:\/\/api.infiniteuny.id\/infinity\/static\/private\/achievements\/images\/some-image-id.jpg?expires=1796050244&signature=d4a3d46ef3768e77d354a68f2658210e25df971e091bfa0d2fb57fbd1355f49c","status":"PENDING","created_at":"1986-05-01T02:31:34+00:00","updated_at":"2020-06-07T14:52:05+00:00","point":0}}}'
         headers: []
         description: ''
     responseFields: []
@@ -416,7 +416,7 @@ endpoints:
         name: competition_start_date
         description: 'The start date of the competition. Must be a valid date. Must be a date before or equal to <code>competition_end_date</code>.'
         required: true
-        example: '2022-12-23'
+        example: '2022-12-24'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -427,7 +427,7 @@ endpoints:
         name: competition_end_date
         description: 'The end date of the competition. Must be a valid date. Must be a date after or equal to <code>competition_start_date</code>.'
         required: true
-        example: '2052-12-22'
+        example: '2052-12-23'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -460,7 +460,7 @@ endpoints:
         name: status
         description: 'The approval status of the achievement.'
         required: true
-        example: ACCEPTED
+        example: PENDING
         type: string
         enumValues:
           - PENDING
@@ -477,17 +477,17 @@ endpoints:
       competition_output_id: 5707ca55-f609-3528-be8b-1baeaee1567e
       competition_rank_id: 947170af-7488-3f30-a16d-723355a9502f
       competition_branch: i
-      competition_start_date: '2022-12-23'
-      competition_end_date: '2052-12-22'
+      competition_start_date: '2022-12-24'
+      competition_end_date: '2052-12-23'
       description: 'Eius et animi quos velit et.'
-      status: ACCEPTED
+      status: PENDING
     fileParameters:
       image: null
     responses:
       -
         custom: []
         status: 201
-        content: '{"status":"success","data":{"achievement":{"id":"21c4122b-d554-3723-966c-6d723ea5293f","team_id":"1f5f3396-ae02-35de-8a96-3a1f05669df3","competition_instance_id":"9d037e2a-f548-3b63-b77d-aa5266f2c8fc","competition_scale_id":"1d69b9ea-abd1-3316-af17-d4ab88eab7a1","competition_time_range_id":"afaa9698-0ca4-3c81-9757-edc460b03781","competition_output_id":"2d227f6f-c396-33e7-bd8c-e9e9b6da9497","competition_rank_id":"4fd2c035-3a1f-3cfc-99a9-f4843f83766e","competition_branch":"Nihil","competition_start_date":"2007-02-06T00:00:00+00:00","competition_end_date":"2007-02-09T00:00:00+00:00","description":"Modi deserunt aut ab provident perspiciatis. Omnis nostrum aut adipisci quidem nostrum qui commodi. Iure odit et et modi ipsum nostrum omnis. Et consequatur aut dolores enim.","image":"https:\/\/api.infiniteuny.id\/infinity\/static\/private\/achievements\/images\/some-image-id.jpg?expires=1795958740&signature=2235b6db9e5e5b0de66f4ec60f88358e4c538507f6c77834622b4533ea01f437","status":"REJECTED","created_at":"2008-12-09T16:38:03+00:00","updated_at":"1976-01-18T11:57:11+00:00","point":0}}}'
+        content: '{"status":"success","data":{"achievement":{"id":"21c4122b-d554-3723-966c-6d723ea5293f","team_id":"1f5f3396-ae02-35de-8a96-3a1f05669df3","competition_instance_id":"9d037e2a-f548-3b63-b77d-aa5266f2c8fc","competition_scale_id":"1d69b9ea-abd1-3316-af17-d4ab88eab7a1","competition_time_range_id":"afaa9698-0ca4-3c81-9757-edc460b03781","competition_output_id":"2d227f6f-c396-33e7-bd8c-e9e9b6da9497","competition_rank_id":"4fd2c035-3a1f-3cfc-99a9-f4843f83766e","competition_branch":"Nihil","competition_start_date":"2007-02-06T00:00:00+00:00","competition_end_date":"2007-02-09T00:00:00+00:00","description":"Modi deserunt aut ab provident perspiciatis. Omnis nostrum aut adipisci quidem nostrum qui commodi. Iure odit et et modi ipsum nostrum omnis. Et consequatur aut dolores enim.","image":"https:\/\/api.infiniteuny.id\/infinity\/static\/private\/achievements\/images\/some-image-id.jpg?expires=1796050245&signature=342780c2439d3d05d1e507c33b26d69e464d626ca868602b38de407464fba31f","status":"REJECTED","created_at":"2008-12-08T15:12:58+00:00","updated_at":"1976-01-17T10:32:06+00:00","point":0}}}'
         headers: []
         description: ''
     responseFields: []
@@ -617,7 +617,7 @@ endpoints:
         name: competition_start_date
         description: 'The start date of the competition. Must be a valid date. Must be a date before or equal to <code>competition_end_date</code>.'
         required: false
-        example: '2022-12-23'
+        example: '2022-12-24'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -628,7 +628,7 @@ endpoints:
         name: competition_end_date
         description: 'The end date of the competition. Must be a valid date. Must be a date after or equal to <code>competition_start_date</code>.'
         required: false
-        example: '2052-12-22'
+        example: '2052-12-23'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -678,8 +678,8 @@ endpoints:
       competition_output_id: 5707ca55-f609-3528-be8b-1baeaee1567e
       competition_rank_id: 947170af-7488-3f30-a16d-723355a9502f
       competition_branch: i
-      competition_start_date: '2022-12-23'
-      competition_end_date: '2052-12-22'
+      competition_start_date: '2022-12-24'
+      competition_end_date: '2052-12-23'
       description: 'Eius et animi quos velit et.'
       status: PENDING
     fileParameters:
@@ -688,7 +688,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"achievement":{"id":"21c4122b-d554-3723-966c-6d723ea5293f","team_id":"1f5f3396-ae02-35de-8a96-3a1f05669df3","competition_instance_id":"61733391-0acb-3d07-80fa-6a559e639b13","competition_scale_id":"e8570f6a-9226-309c-82db-72eba8f1c2f1","competition_time_range_id":"e733fed1-7a9e-3027-9069-be66889dac93","competition_output_id":"51834d15-e1c8-3d93-ad1b-146bb1418bdc","competition_rank_id":"551f9603-c563-32e0-9935-a85ef7c45ba2","competition_branch":"Nihil","competition_start_date":"2007-02-06T00:00:00+00:00","competition_end_date":"2007-02-10T00:00:00+00:00","description":"Modi deserunt aut ab provident perspiciatis. Omnis nostrum aut adipisci quidem nostrum qui commodi. Iure odit et et modi ipsum nostrum omnis. Et consequatur aut dolores enim.","image":"https:\/\/api.infiniteuny.id\/infinity\/static\/private\/achievements\/images\/some-image-id.jpg?expires=1795958740&signature=2235b6db9e5e5b0de66f4ec60f88358e4c538507f6c77834622b4533ea01f437","status":"REJECTED","created_at":"2008-12-09T16:38:03+00:00","updated_at":"1976-01-18T11:57:11+00:00","point":0}}}'
+        content: '{"status":"success","data":{"achievement":{"id":"21c4122b-d554-3723-966c-6d723ea5293f","team_id":"1f5f3396-ae02-35de-8a96-3a1f05669df3","competition_instance_id":"61733391-0acb-3d07-80fa-6a559e639b13","competition_scale_id":"e8570f6a-9226-309c-82db-72eba8f1c2f1","competition_time_range_id":"e733fed1-7a9e-3027-9069-be66889dac93","competition_output_id":"51834d15-e1c8-3d93-ad1b-146bb1418bdc","competition_rank_id":"551f9603-c563-32e0-9935-a85ef7c45ba2","competition_branch":"Nihil","competition_start_date":"2007-02-06T00:00:00+00:00","competition_end_date":"2007-02-10T00:00:00+00:00","description":"Modi deserunt aut ab provident perspiciatis. Omnis nostrum aut adipisci quidem nostrum qui commodi. Iure odit et et modi ipsum nostrum omnis. Et consequatur aut dolores enim.","image":"https:\/\/api.infiniteuny.id\/infinity\/static\/private\/achievements\/images\/some-image-id.jpg?expires=1796050245&signature=342780c2439d3d05d1e507c33b26d69e464d626ca868602b38de407464fba31f","status":"REJECTED","created_at":"2008-12-08T15:12:58+00:00","updated_at":"1976-01-17T10:32:06+00:00","point":0}}}'
         headers: []
         description: ''
     responseFields: []
@@ -741,7 +741,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"achievement":{"id":"bfc53181-d647-36b2-9080-f9c2b76006f4","team_id":"1f5f3396-ae02-35de-8a96-3a1f05669df3","competition_instance_id":"0cb65a84-87f2-3534-b354-7eb22d23c446","competition_scale_id":"e8570f6a-9226-309c-82db-72eba8f1c2f1","competition_time_range_id":"e733fed1-7a9e-3027-9069-be66889dac93","competition_output_id":"51834d15-e1c8-3d93-ad1b-146bb1418bdc","competition_rank_id":"551f9603-c563-32e0-9935-a85ef7c45ba2","competition_branch":"Quidem","competition_start_date":"2015-01-19T00:00:00+00:00","competition_end_date":"2015-01-23T00:00:00+00:00","description":"Incidunt iure odit et et modi ipsum. Omnis autem et consequatur.","image":"https:\/\/api.infiniteuny.id\/infinity\/static\/private\/achievements\/images\/some-image-id.jpg?expires=1795958740&signature=2235b6db9e5e5b0de66f4ec60f88358e4c538507f6c77834622b4533ea01f437","status":"REJECTED","created_at":"2008-12-09T16:38:03+00:00","updated_at":"1976-01-18T11:57:11+00:00","point":0}}}'
+        content: '{"status":"success","data":{"achievement":{"id":"bfc53181-d647-36b2-9080-f9c2b76006f4","team_id":"1f5f3396-ae02-35de-8a96-3a1f05669df3","competition_instance_id":"0cb65a84-87f2-3534-b354-7eb22d23c446","competition_scale_id":"e8570f6a-9226-309c-82db-72eba8f1c2f1","competition_time_range_id":"e733fed1-7a9e-3027-9069-be66889dac93","competition_output_id":"51834d15-e1c8-3d93-ad1b-146bb1418bdc","competition_rank_id":"551f9603-c563-32e0-9935-a85ef7c45ba2","competition_branch":"Quidem","competition_start_date":"2015-01-19T00:00:00+00:00","competition_end_date":"2015-01-23T00:00:00+00:00","description":"Incidunt iure odit et et modi ipsum. Omnis autem et consequatur.","image":"https:\/\/api.infiniteuny.id\/infinity\/static\/private\/achievements\/images\/some-image-id.jpg?expires=1796050245&signature=342780c2439d3d05d1e507c33b26d69e464d626ca868602b38de407464fba31f","status":"REJECTED","created_at":"2008-12-08T15:12:58+00:00","updated_at":"1976-01-17T10:32:06+00:00","point":0}}}'
         headers: []
         description: ''
     responseFields: []

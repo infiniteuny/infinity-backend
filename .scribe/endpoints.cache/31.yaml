@@ -144,7 +144,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"teams":[{"id":"4d9e4953-69b9-3345-8ce6-15d312795349","leader_id":"7c0cfca6-e51a-3b01-a5e7-479f88d9998c","team_type_id":"c38fc614-177a-3595-b4fc-081ffc2c3429","name":"Nihil Est","created_at":"1999-07-05T15:25:32+00:00","updated_at":"2014-05-25T18:05:16+00:00"},{"id":"36967686-e426-3d28-a135-5716320e99c9","leader_id":"c7ca2d5e-7fb9-3ebc-85fe-f711fdd8444a","team_type_id":"61ed5872-7c06-3b0b-8bd1-fff6efb45dba","name":"Dignissimos Eveniet","created_at":"2000-11-03T05:38:37+00:00","updated_at":"1980-08-06T14:16:35+00:00"}],"meta":{"per_page":10,"prev_cursor":null,"next_cursor":null}}}'
+        content: '{"status":"success","data":{"teams":[{"id":"76548541-d0f2-35c9-be9e-92e892a36213","leader_id":"d56facff-caa2-3c2b-898a-4d16a6e9c1d9","team_type_id":"6536f49b-a7a0-3e17-985b-74b473424b22","name":"Molestiae Est","created_at":"1998-09-01T22:27:10+00:00","updated_at":"1976-10-08T17:22:03+00:00"},{"id":"572b197c-7e99-3889-a24b-cadc5d2e9b38","leader_id":"a488686f-5b5a-31a4-a4c6-6818a38af1e6","team_type_id":"7f327126-22a3-38df-ab39-7b6f65512b14","name":"Sed Vel","created_at":"1986-11-19T18:26:28+00:00","updated_at":"1980-08-25T19:30:14+00:00"}],"meta":{"per_page":10,"prev_cursor":null,"next_cursor":null}}}'
         headers: []
         description: ''
     responseFields: []
@@ -221,7 +221,7 @@ endpoints:
       -
         custom: []
         status: 201
-        content: '{"status":"success","data":{"team":{"id":"a1a0a47d-e8c3-3cf0-8e6e-c1ff9dca5d1f","leader_id":"9e13baad-9e20-392f-94ab-6047f7ff6a83","team_type_id":"95fbc6f1-62ad-37e9-b66f-26b48c54c413","name":"Adipisci Molestias","created_at":"1986-05-02T03:56:37+00:00","updated_at":"2020-06-08T16:17:08+00:00"}}}'
+        content: '{"status":"success","data":{"team":{"id":"a1a0a47d-e8c3-3cf0-8e6e-c1ff9dca5d1f","leader_id":"4ac9147e-bdf0-3914-9dcd-3c6a5c52010c","team_type_id":"9aabaecc-2f21-32fd-9ece-469aadfdb927","name":"Non Facere","created_at":"2020-03-13T08:10:43+00:00","updated_at":"1985-12-26T03:24:50+00:00"}}}'
         headers: []
         description: ''
     responseFields: []
@@ -296,7 +296,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"team":{"id":"bfc53181-d647-36b2-9080-f9c2b76006f4","leader_id":"b1acb002-2839-312b-9bbc-3ecc71af48bf","team_type_id":"52588106-c7d5-3cb5-a50e-672dcd656368","name":"Laboriosam Praesentium","created_at":"2001-09-28T20:57:47+00:00","updated_at":"1974-09-16T00:16:21+00:00"}}}'
+        content: '{"status":"success","data":{"team":{"id":"bfc53181-d647-36b2-9080-f9c2b76006f4","leader_id":"0e2442a9-fa81-3115-8890-8b00ec9cd683","team_type_id":"95fbc6f1-62ad-37e9-b66f-26b48c54c413","name":"Molestias Fugit","created_at":"2020-06-07T14:52:03+00:00","updated_at":"2020-09-09T16:03:54+00:00"}}}'
         headers: []
         description: ''
     responseFields: []
@@ -386,7 +386,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"team":{"id":"a1a0a47d-e8c3-3cf0-8e6e-c1ff9dca5d1f","leader_id":"f0b41b1f-4d8e-3b0d-b54e-b367d8431199","team_type_id":"5601c8f4-9fee-3c15-b93d-e34b88b648fd","name":"Fugit Deleniti","created_at":"2020-09-10T17:28:59+00:00","updated_at":"2013-02-14T00:13:02+00:00"}}}'
+        content: '{"status":"success","data":{"team":{"id":"a1a0a47d-e8c3-3cf0-8e6e-c1ff9dca5d1f","leader_id":"46779b45-df80-30c6-ad3c-320d08b0f185","team_type_id":"52588106-c7d5-3cb5-a50e-672dcd656368","name":"Tempora Ex","created_at":"1985-12-26T03:24:50+00:00","updated_at":"2023-08-06T00:38:36+00:00"}}}'
         headers: []
         description: ''
     responseFields: []
@@ -439,7 +439,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"team":{"id":"bfc53181-d647-36b2-9080-f9c2b76006f4","leader_id":"5f936efd-e185-3891-a84d-e9ea08ed9d45","team_type_id":"4d08ad85-13a7-32e9-86de-fb3dca87190a","name":"Quis Adipisci","created_at":"2024-01-23T01:08:03+00:00","updated_at":"1986-05-02T03:56:37+00:00"}}}'
+        content: '{"status":"success","data":{"team":{"id":"bfc53181-d647-36b2-9080-f9c2b76006f4","leader_id":"1e9be565-c31b-3b43-8646-66a4d676e89f","team_type_id":"5e6c4171-d616-31b4-9c5d-4a120b85072e","name":"Deleniti Distinctio","created_at":"2013-02-14T00:13:02+00:00","updated_at":"1976-06-27T11:33:31+00:00"}}}'
         headers: []
         description: ''
     responseFields: []

@@ -155,7 +155,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"majors":[{"id":"bfc53181-d647-36b2-9080-f9c2b76006f4","degree_id":"deea2dce-ea5d-340f-90ce-c06cddd4c879","faculty_id":"d98239dc-1582-3bf2-b93a-df3a18e121d1","code":"110949","name":"Nostrum","created_at":"2010-02-02T07:12:19+00:00","updated_at":"2022-05-01T02:52:57+00:00"},{"id":"5c77ccef-fec6-3e83-b8b6-08a373c85aef","degree_id":"4ac9147e-bdf0-3914-9dcd-3c6a5c52010c","faculty_id":"5f936efd-e185-3891-a84d-e9ea08ed9d45","code":"777161","name":"Facere","created_at":"2020-03-13T08:10:43+00:00","updated_at":"1985-12-26T03:24:50+00:00"}],"meta":{"per_page":10,"prev_cursor":null,"next_cursor":null}}}'
+        content: '{"status":"success","data":{"majors":[{"id":"bfc53181-d647-36b2-9080-f9c2b76006f4","degree_id":"deea2dce-ea5d-340f-90ce-c06cddd4c879","faculty_id":"d98239dc-1582-3bf2-b93a-df3a18e121d1","code":"110949","name":"Nostrum","created_at":"2010-02-01T05:47:14+00:00","updated_at":"2022-04-30T01:27:52+00:00"},{"id":"5c77ccef-fec6-3e83-b8b6-08a373c85aef","degree_id":"4ac9147e-bdf0-3914-9dcd-3c6a5c52010c","faculty_id":"5f936efd-e185-3891-a84d-e9ea08ed9d45","code":"777161","name":"Facere","created_at":"2020-03-13T08:10:43+00:00","updated_at":"1985-12-26T03:24:50+00:00"}],"meta":{"per_page":10,"prev_cursor":null,"next_cursor":null}}}'
         headers: []
         description: ''
     responseFields: []
@@ -319,7 +319,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"major":{"id":"bfc53181-d647-36b2-9080-f9c2b76006f4","degree_id":"c68e0767-6220-31fb-a489-61093ff79529","faculty_id":"013e1265-7fdf-327c-9ed4-fc05e74df42b","code":"070432","name":"Qui","created_at":"2022-05-01T02:52:57+00:00","updated_at":"2020-05-23T06:21:42+00:00"}}}'
+        content: '{"status":"success","data":{"major":{"id":"bfc53181-d647-36b2-9080-f9c2b76006f4","degree_id":"c68e0767-6220-31fb-a489-61093ff79529","faculty_id":"013e1265-7fdf-327c-9ed4-fc05e74df42b","code":"070432","name":"Qui","created_at":"2022-04-30T01:27:52+00:00","updated_at":"2020-05-23T06:21:42+00:00"}}}'
         headers: []
         description: ''
     responseFields: []

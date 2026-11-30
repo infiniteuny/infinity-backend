@@ -132,7 +132,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"configs":[{"id":"e733fed1-7a9e-3027-9069-be66889dac93","key":"config_dqnfsrky","type":"STRING","value":"quas","is_private":false,"created_at":"2018-04-17T23:11:24+00:00","updated_at":"1973-09-11T01:32:31+00:00"},{"id":"0f58932c-40c7-3e89-b832-3aafad352147","key":"config_tyiixxfi","type":"INTEGER","value":"535","is_private":true,"created_at":"1990-07-15T13:45:08+00:00","updated_at":"1981-07-16T03:08:11+00:00"}],"meta":{"per_page":10,"prev_cursor":null,"next_cursor":null}}}'
+        content: '{"status":"success","data":{"configs":[{"id":"e733fed1-7a9e-3027-9069-be66889dac93","key":"config_dqnfsrky","type":"STRING","value":"quas","is_private":false,"created_at":"2018-04-16T21:46:20+00:00","updated_at":"1973-09-11T01:32:31+00:00"},{"id":"0f58932c-40c7-3e89-b832-3aafad352147","key":"config_tyiixxfi","type":"INTEGER","value":"535","is_private":true,"created_at":"1990-07-14T12:20:04+00:00","updated_at":"1981-07-16T03:08:11+00:00"}],"meta":{"per_page":10,"prev_cursor":null,"next_cursor":null}}}'
         headers: []
         description: ''
     responseFields: []
@@ -192,7 +192,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"config":{"id":"a4855dc5-0acb-33c3-b921-f4291f719ca0","key":"config_zmiyvdlj","type":"INTEGER","value":"542","is_private":false,"created_at":"1997-01-07T10:06:22+00:00","updated_at":"2022-03-23T23:20:22+00:00"}}}'
+        content: '{"status":"success","data":{"config":{"id":"a4855dc5-0acb-33c3-b921-f4291f719ca0","key":"config_zmiyvdlj","type":"INTEGER","value":"542","is_private":false,"created_at":"1997-01-07T10:06:22+00:00","updated_at":"2022-03-22T21:55:18+00:00"}}}'
         headers: []
         description: ''
     responseFields: []
@@ -251,7 +251,7 @@ endpoints:
         name: type
         description: 'The data type of the configuration value.'
         required: true
-        example: STRING
+        example: INTEGER
         type: string
         enumValues:
           - STRING
@@ -265,7 +265,7 @@ endpoints:
         name: is_private
         description: 'Whether the configuration entry is restricted from public access.'
         required: true
-        example: false
+        example: true
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -274,14 +274,14 @@ endpoints:
     cleanBodyParameters:
       key: b
       value: 'n'
-      type: STRING
-      is_private: false
+      type: INTEGER
+      is_private: true
     fileParameters: []
     responses:
       -
         custom: []
         status: 201
-        content: '{"status":"success","data":{"config":{"id":"6b72fe4a-5b40-307c-bc24-f79acf9a1bb9","key":"config_miyvdljn","type":"INTEGER","value":"130","is_private":false,"created_at":"2022-03-23T23:20:22+00:00","updated_at":"2024-01-13T15:50:01+00:00"}}}'
+        content: '{"status":"success","data":{"config":{"id":"6b72fe4a-5b40-307c-bc24-f79acf9a1bb9","key":"config_miyvdljn","type":"INTEGER","value":"130","is_private":false,"created_at":"2022-03-22T21:55:17+00:00","updated_at":"2024-01-12T14:24:56+00:00"}}}'
         headers: []
         description: ''
     responseFields: []
@@ -356,7 +356,7 @@ endpoints:
         name: type
         description: 'The data type of the configuration value.'
         required: false
-        example: INTEGER
+        example: STRING
         type: string
         enumValues:
           - STRING
@@ -379,14 +379,14 @@ endpoints:
     cleanBodyParameters:
       key: b
       value: 'n'
-      type: INTEGER
+      type: STRING
       is_private: true
     fileParameters: []
     responses:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"config":{"id":"6b72fe4a-5b40-307c-bc24-f79acf9a1bb9","key":"config_ikhwaykc","type":"STRING","value":"quidem","is_private":true,"created_at":"1981-04-11T07:02:19+00:00","updated_at":"1979-05-08T07:29:43+00:00"}}}'
+        content: '{"status":"success","data":{"config":{"id":"6b72fe4a-5b40-307c-bc24-f79acf9a1bb9","key":"config_ikhwaykc","type":"STRING","value":"quidem","is_private":true,"created_at":"1981-04-10T05:37:14+00:00","updated_at":"1979-05-07T06:04:38+00:00"}}}'
         headers: []
         description: ''
     responseFields: []

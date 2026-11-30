@@ -143,7 +143,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"user_permissions":[{"guard_name":"api","id":"bfc53181-d647-36b2-9080-f9c2b76006f4","name":"Id Aut","created_at":"1990-08-06T15:04:21+00:00","updated_at":"1972-06-14T23:43:52+00:00","entitlement":{"id":"2d85fc8c-1f12-35b2-8d02-e99ae5c47a0e","user_id":"45e62725-5da9-35c7-82db-977f64d08292","permission_id":"bfc53181-d647-36b2-9080-f9c2b76006f4"}},{"guard_name":"api","id":"ae418b3a-69fc-38d5-a5ed-bba4255aaea9","name":"Quia Officia","created_at":"2021-03-28T12:52:13+00:00","updated_at":"1999-10-12T05:09:05+00:00","entitlement":{"id":"0733da06-3f67-3b0d-b923-684c336397e5","user_id":"3457a2ff-ae91-3fa6-b7ef-d2a3b0cb075b","permission_id":"ae418b3a-69fc-38d5-a5ed-bba4255aaea9"}}],"meta":{"per_page":10,"prev_cursor":null,"next_cursor":null}}}'
+        content: '{"status":"success","data":{"user_permissions":[{"guard_name":"api","id":"bfc53181-d647-36b2-9080-f9c2b76006f4","name":"Dolorem Mollitia","created_at":"1989-07-26T16:30:05+00:00","updated_at":"1987-09-08T19:16:28+00:00","entitlement":{"id":"2024410d-26cd-3763-b1f0-31011d306e58","user_id":"1f5f3396-ae02-35de-8a96-3a1f05669df3","permission_id":"bfc53181-d647-36b2-9080-f9c2b76006f4"}},{"guard_name":"api","id":"8529678e-de6b-32f2-9f70-231a0d681563","name":"Doloribus Delectus","created_at":"1978-02-21T03:10:37+00:00","updated_at":"1995-01-30T23:03:05+00:00","entitlement":{"id":"7299053e-5fea-32a4-be53-165db447cc87","user_id":"7bf95f9e-5598-3dfb-aac6-bcd7a2f2f4ae","permission_id":"8529678e-de6b-32f2-9f70-231a0d681563"}}],"meta":{"per_page":10,"prev_cursor":null,"next_cursor":null}}}'
         headers: []
         description: ''
     responseFields: []
@@ -208,7 +208,7 @@ endpoints:
       -
         custom: []
         status: 201
-        content: '{"status":"success","data":{"user_permission":{"guard_name":"api","id":"6b72fe4a-5b40-307c-bc24-f79acf9a1bb9","name":"Libero Aliquam","created_at":"1972-06-14T23:43:52+00:00","updated_at":"2022-04-06T15:59:23+00:00","entitlement":{"id":"45e62725-5da9-35c7-82db-977f64d08292","user_id":"ae418b3a-69fc-38d5-a5ed-bba4255aaea9","permission_id":"6b72fe4a-5b40-307c-bc24-f79acf9a1bb9"}}}}'
+        content: '{"status":"success","data":{"user_permission":{"guard_name":"api","id":"6b72fe4a-5b40-307c-bc24-f79acf9a1bb9","name":"Odit Quia","created_at":"2008-12-24T13:23:41+00:00","updated_at":"2021-03-28T12:52:13+00:00","entitlement":{"id":"8529678e-de6b-32f2-9f70-231a0d681563","user_id":"3a87aacf-b9fa-3196-a711-8910cad3c293","permission_id":"6b72fe4a-5b40-307c-bc24-f79acf9a1bb9"}}}}'
         headers: []
         description: ''
     responseFields: []
@@ -261,7 +261,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"user_permission":{"guard_name":"api","id":"bfc53181-d647-36b2-9080-f9c2b76006f4","name":"Accusamus Ut","created_at":"1975-11-24T15:37:19+00:00","updated_at":"2005-09-29T05:08:01+00:00","entitlement":{"id":"cd7c94c7-777c-3bc2-ab81-c1d1c184670a","user_id":"c4c9f738-4069-3cee-bdb8-836455d631b4","permission_id":"bfc53181-d647-36b2-9080-f9c2b76006f4"}}}}'
+        content: '{"status":"success","data":{"user_permission":{"guard_name":"api","id":"bfc53181-d647-36b2-9080-f9c2b76006f4","name":"Ex Repellendus","created_at":"1981-07-17T05:57:17+00:00","updated_at":"1994-09-17T09:53:09+00:00","entitlement":{"id":"aa7148ea-5fbc-38cb-95a9-bdfc3d462337","user_id":"6a5089a3-6a1a-3177-ab7e-021be8a337a9","permission_id":"bfc53181-d647-36b2-9080-f9c2b76006f4"}}}}'
         headers: []
         description: ''
     responseFields: []
@@ -327,7 +327,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"user_permission":{"guard_name":"api","id":"6b72fe4a-5b40-307c-bc24-f79acf9a1bb9","name":"Et Recusandae","created_at":"1989-07-02T16:19:40+00:00","updated_at":"1971-08-20T15:08:15+00:00","entitlement":{"id":"c4c9f738-4069-3cee-bdb8-836455d631b4","user_id":"af49b819-28db-33bd-b66b-66e0bad1c5fa","permission_id":"6b72fe4a-5b40-307c-bc24-f79acf9a1bb9"}}}}'
+        content: '{"status":"success","data":{"user_permission":{"guard_name":"api","id":"6b72fe4a-5b40-307c-bc24-f79acf9a1bb9","name":"Assumenda Et","created_at":"1985-03-25T07:07:18+00:00","updated_at":"1981-01-06T21:28:39+00:00","entitlement":{"id":"6a5089a3-6a1a-3177-ab7e-021be8a337a9","user_id":"cb7e410c-6786-389c-8f8c-58db575463c4","permission_id":"6b72fe4a-5b40-307c-bc24-f79acf9a1bb9"}}}}'
         headers: []
         description: ''
     responseFields: []
@@ -380,7 +380,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"status":"success","data":{"user_permission":{"guard_name":"api","id":"bfc53181-d647-36b2-9080-f9c2b76006f4","name":"Modi Rerum","created_at":"2014-11-13T21:46:22+00:00","updated_at":"2017-02-21T17:18:36+00:00","entitlement":{"id":"af49b819-28db-33bd-b66b-66e0bad1c5fa","user_id":"aa7148ea-5fbc-38cb-95a9-bdfc3d462337","permission_id":"bfc53181-d647-36b2-9080-f9c2b76006f4"}}}}'
+        content: '{"status":"success","data":{"user_permission":{"guard_name":"api","id":"bfc53181-d647-36b2-9080-f9c2b76006f4","name":"Tenetur Ab","created_at":"1995-09-23T09:27:24+00:00","updated_at":"2008-12-22T17:26:51+00:00","entitlement":{"id":"cb7e410c-6786-389c-8f8c-58db575463c4","user_id":"1ff3679f-91d4-3885-aae3-10253d390394","permission_id":"bfc53181-d647-36b2-9080-f9c2b76006f4"}}}}'
         headers: []
         description: ''
     responseFields: []
